@@ -56,8 +56,9 @@ show_archive_year_count = true
 show_archive_month_count = true
 date_format = "%B %e, %Y"
 navigation = [
-    { url = "$BASE_URL/pages/about", title = "About" },
     { url = "$BASE_URL/posts", title = "Posts" },
+    { url = "$BASE_URL/projects", title = "Projects" },
+    { url = "$BASE_URL/pages/about", title = "About" },
     { url = "$BASE_URL/tags", title = "Tags" },
     { url = "$BASE_URL/rss.xml", title = "RSS", icon = "rss" },
 ]
@@ -65,24 +66,11 @@ home_title = "Greg Hale's Blog"
 home_content = """
 <div style="display: flex; flex-direction: column; gap: 20px;">
 <p>
-Hi! I studied the neuroscience of spatial representations for
-8 years before changing course and working as a software
-engineer. I'm still passionate about neuroscience, especially
-now in the age of pervasive AI. I also love functional
-programming, deep learning and language design/development.
-</p>
-
-<p>
-Many of my interests came together for the
-<a href="https://neuronbench.com">NeuronBench</a> project - a
-browser-based neuron simulator. I'd love
-for you to try it out!
-</p>
-
-<p>
-Lately most of my creative energy goes into my job
-at <a href="https://boundaryml.com">BoundaryML</a>, working on
-a language for building typesafe LLM apps.
+My passion is organizing an effort into understanding consciousness.
+While most of the public and even researchers think of consciousness
+as scientific curiosity, I advocate for it as a life-or-death mission
+that informs our ethical decisions around future AI systems and sets
+or removes hard limits on human longevity
 </p>
 </div>
 """

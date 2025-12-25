@@ -1,0 +1,117 @@
+{% extends 'index.html' %} {% block main %}
+<header class="page-header">
+    <div class="breadcrumbs">
+        <a href="{{ config.base_url }}">Home</a>
+    </div>
+    <h1>{{ section.title }}</h1>
+</header>
+
+{{ section.content | safe }}
+
+<div class="projects-grid">
+    {% for page in paginator.pages %}
+    <article class="project-card">
+        {% if page.extra.thumbnail %}
+        <div class="project-thumbnail">
+            <img src="{{ page.extra.thumbnail }}" alt="{{ page.title }}" />
+        </div>
+        {% endif %}
+        <div class="project-content">
+            <header class="entry-header">
+                <h2>{{ page.title }}</h2>
+            </header>
+            {% if page.extra.description %}
+            <div class="entry-content">
+                <p>{{ page.extra.description | safe }}</p>
+            </div>
+            {% elif page.summary %}
+            <div class="entry-content">
+                <p>{{ page.summary | safe }}</p>
+            </div>
+            {% endif %} {% if page.extra.status %}
+            <div class="project-status">
+                <span class="status-badge">{{ page.extra.status }}</span>
+            </div>
+            {% endif %}
+        </div>
+        <a
+            class="entry-link"
+            aria-label="project link to {{ page.title }}"
+            href="{{ page.permalink }}"
+        ></a>
+    </article>
+    {% endfor %}
+</div>
+
+<style>
+    .projects-grid {
+        display: grid;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .project-card {
+        position: relative;
+        background: var(--theme);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1.5rem;
+        transition:
+            transform 0.2s,
+            box-shadow 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .project-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-thumbnail {
+        flex-shrink: 0;
+        width: 100px;
+        border-radius: 4px;
+    }
+
+    .project-thumbnail img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 4px;
+    }
+
+    .project-content {
+        flex: 1;
+    }
+
+    .project-status {
+        margin-top: 1rem;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: var(--tertiary);
+        border-radius: 4px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .entry-link {
+        position: absolute;
+        inset: 0;
+    }
+
+    @media (max-width: 768px) {
+        .project-card {
+            flex-direction: column;
+        }
+
+        .project-thumbnail {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
