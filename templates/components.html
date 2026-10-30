@@ -15,3 +15,10 @@
 {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
 <script src="{{ get_url(path='js/saltatory.js') }}" defer></script>
 {% endcomponent saltatory %}
+
+{% component saltatory_mind(caption = "") %}
+<figure class="saltatory-mind">
+{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+</figure>
+<script src="{{ get_url(path='js/saltatory-mind.js') }}" defer></script>
+{% endcomponent saltatory_mind %}

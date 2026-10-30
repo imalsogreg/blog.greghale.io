@@ -2,7 +2,7 @@
 title: Saltatory Consciousness and Existential Dread
 description:
 tags: Neuroscience, Conscciousness
-draft: true
+draft: false
 ---
 
 Consciousness is hard to know anything about, hard to reason about. But
@@ -19,4 +19,16 @@ Instead I'll leave you with the following diagram and a [Wikipedia
 Link](https://en.wikipedia.org/wiki/Saltatory_conduction).
 
 
-{{ saltatory(caption="Voltage jumps from node to node across the myelin.") }}
+{{ saltatory() }}
+
+As an electrical signal travels the length of an axon, it "hops"
+along, rather than traveling continuously. This is achieved by
+wrapping the axon in short segments of insulating myelin, with
+small breaks. Each break contains active components that rejuvinate
+the signal slowly. Each meyelin-coated segment between the breaks
+allows the signal to travel instantaneously, albeit while
+spending down its electrical strength. In this way the
+electrical signal can loosely be said to exist at the
+breaks between the meylen.
+
+The Saltatory Consciousness theory 

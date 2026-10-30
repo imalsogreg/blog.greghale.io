@@ -17,7 +17,6 @@
   font-size:14px;color:var(--sc-text)}
 .saltatory button{background:transparent;border:1px solid var(--sc-btn-border);color:inherit;
   border-radius:8px;width:36px;height:32px;cursor:pointer;font-size:14px}
-.saltatory input[type=range]{flex:1}
 .saltatory .sc-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 `;
 
@@ -102,14 +101,12 @@
     const ctr = document.createElement("div");
     ctr.className = "sc-controls";
     ctr.innerHTML = `<button type="button" aria-label="Pause">❚❚</button>
-      <span>Speed</span><input type="range" min="0.25" max="2" step="0.25" value="1" aria-label="Speed">
-      <span class="sc-spd" style="min-width:36px">1×</span>
       <span class="sc-dot" style="background:#5DCAA5"></span>Resting
       <span class="sc-dot" style="background:#D85A30"></span>Firing`;
     root.appendChild(ctr);
-    const btn = ctr.querySelector("button"), sp = ctr.querySelector("input"), spo = ctr.querySelector(".sc-spd");
+    const btn = ctr.querySelector("button");
 
-    let time = 0, last = null, speed = 1, visible = true, rafId = null;
+    let time = 0, last = null, visible = true, rafId = null;
     let run = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function render() {
@@ -164,7 +161,7 @@
       if (last == null) last = ts;
       const dt = Math.min(0.1, (ts - last) / 1000);
       last = ts;
-      time = (time + dt * speed) % CYC;
+      time = (time + dt) % CYC;
       render();
       rafId = requestAnimationFrame(frame);
     }
@@ -177,7 +174,6 @@
     }
 
     btn.addEventListener("click", () => { run = !run; sync(); });
-    sp.addEventListener("input", () => { speed = +sp.value; spo.textContent = speed + "×"; });
     if ("IntersectionObserver" in window)
       new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }).observe(root);
 
