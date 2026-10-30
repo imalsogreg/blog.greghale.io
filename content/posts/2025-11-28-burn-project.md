@@ -5,7 +5,7 @@ tags: AI
 draft: true
 ---
 
-While reading Thinking Fast and Slow[^thinking-fast-and-slow]() it's
+While reading Thinking Fast and Slow[^thinking-fast-and-slow] it's
 hard _not_ to have research ideas about LLMs.
 
 Here is one such idea I failed to not have: could we use priming to

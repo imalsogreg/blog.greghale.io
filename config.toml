@@ -32,8 +32,9 @@ taxonomies = [
 ]
 
 [markdown]
-# Whether to do syntax highlighting
-highlight_code = true
+# Syntax highlighting (zola 0.23 replaced `highlight_code`)
+[markdown.highlighting]
+theme = "material-theme-ocean"
 
 [extra]
 

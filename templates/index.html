@@ -1,4 +1,3 @@
-{% import "macros/social_icon.svg.html" as macro_social -%}
 <!doctype html>
 <html lang="{{ lang }}" dir="{{ config.extra.papermod.language_direction }}">
     <head>
@@ -19,16 +18,16 @@
 
             {# Show recent posts from the posts section #} {% set posts_section
             = get_section(path="posts/_index.md") %} {% for page in
-            posts_section.pages | slice(end=5) %}
+            posts_section.pages[:5] %}
             <article class="post-entry">
                 <header class="entry-header">
                     <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
                 </header>
-                {% if page.description %}
+                {% if page?.description %}
                 <div class="entry-content">
                     <p>{{ page.description }}</p>
                 </div>
-                {% elif page.summary %}
+                {% elif page?.summary %}
                 <div class="entry-content">
                     <p>{{ page.summary | safe }}</p>
                 </div>

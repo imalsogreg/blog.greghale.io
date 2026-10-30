@@ -17,7 +17,7 @@ this tedious process frame-by-frame.
 
 The final result is here:
 
-{{ video(src="/images/frosted.mp4", width="420", autoplay=true, loop=true, muted=true) }}
+{{ <video src="/images/frosted.mp4" width="420" autoplay={true} looping={true} muted={true} /> }}
 
 This blog post records the process, mostly as a record for me in case
 I need to do it again in the future, or in case someone else finds the

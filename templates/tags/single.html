@@ -35,7 +35,7 @@
     <header class="entry-header">
         <h2>{{ page.title }}</h2>
     </header>
-    {% if page.summary %}
+    {% if page?.summary %}
     <div class="entry-content">
         <p>{{ page.summary | safe }}</p>
     </div>

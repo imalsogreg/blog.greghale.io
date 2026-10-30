@@ -11,7 +11,7 @@
 <div class="projects-grid">
     {% for page in paginator.pages %}
     <article class="project-card">
-        {% if page.extra.thumbnail %}
+        {% if page?.extra?.thumbnail %}
         <div class="project-thumbnail">
             <img src="{{ page.extra.thumbnail }}" alt="{{ page.title }}" />
         </div>
@@ -20,15 +20,15 @@
             <header class="entry-header">
                 <h2>{{ page.title }}</h2>
             </header>
-            {% if page.extra.description %}
+            {% if page?.extra?.description %}
             <div class="entry-content">
                 <p>{{ page.extra.description | safe }}</p>
             </div>
-            {% elif page.summary %}
+            {% elif page?.summary %}
             <div class="entry-content">
                 <p>{{ page.summary | safe }}</p>
             </div>
-            {% endif %} {% if page.extra.status %}
+            {% endif %} {% if page?.extra?.status %}
             <div class="project-status">
                 <span class="status-badge">{{ page.extra.status }}</span>
             </div>
