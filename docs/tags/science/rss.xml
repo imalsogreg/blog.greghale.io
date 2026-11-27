@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Greg Hale&#39;s Blog - science</title>
+      <link>https://blog.greghale.io</link>
+      <description>Personal blog of Greg Hale</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="https://blog.greghale.io/tags/science/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Thu, 23 Nov 2023 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Claude 2.1 correctly interprets a neural network</title>
+          <pubDate>Thu, 23 Nov 2023 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/claude-winner-takes-all/</link>
+          <guid>https://blog.greghale.io/posts/claude-winner-takes-all/</guid>
+          <description xml:base="https://blog.greghale.io/posts/claude-winner-takes-all/">&lt;h2 id=&quot;prologue&quot;&gt;Prologue&lt;/h2&gt;
+&lt;p&gt;In my &lt;a href=&quot;https://blog.greghale.io/posts/claude-winner-takes-all/2023-03-24-gpt4-neuron-schema.html&quot;&gt;last post&lt;/a&gt;, ChatGPT and I worked through some
+ideas for domain specific languages (DSLs) for describing biologically realistic neural networks.&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://anthropic.com&quot;&gt;Anthropic&lt;/a&gt;&#39;s &lt;a rel=&quot;external&quot; href=&quot;https://claude.ai&quot;&gt;Claude-2&lt;/a&gt; has come on the scene
+as another amazingly powerful chat assistant, and I wondered if I could give in the inverse
+problem - taking a neural network defined in a brand new DSL and asking Claude to tell
+me what it could about the high level properties of the network.&lt;/p&gt;
+&lt;p&gt;tl;dr: I believe that the DSL is fairly readable and self-describing... but
+without comments it&#39;s not obvious what the the author&#39;s intention was and what
+the resulting network should do. To my amazement, Claude was able to see through
+the syntax (which is completely novel - this is not a DSL used in the wild
+anywhere yet), and understand the high-level dynamics of the network.&lt;/p&gt;
+&lt;p&gt;I won&#39;t say what the goal of the network is here, I hope you&#39;ll try to work that out for
+yourself as you read my conversation with Claude. Are you smarter than the chat bot?
+I&#39;m not. :)&lt;/p&gt;
+&lt;h2 id=&quot;the-claude-chat-session&quot;&gt;The Claude chat session&lt;/h2&gt;
+&lt;h4 id=&quot;greg&quot;&gt;Greg:&lt;/h4&gt;
+&lt;p&gt;Could you guess what the high-level properties of this neural network are?&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let pos = ./neuron_position.ffg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let params = {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      n_clusters: (4 : Natural),&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      n_excitatory_per_cluster: (5 : Natural)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let n_inhibitory_per_cluster = params.n_clusters -- 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let n_neurons_per_cluster = params.n_excitatory_per_cluster + params.n_clusters -- 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let prelude = https://raw.githubusercontent.com/reuron/reuron-io/main/prelude/package.ffg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let excitatory_neuron = ./excitatory_neuron.ffg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let inhibitory_neuron = ./inhibitory_neuron.ffg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let excitatory_synapse = ./excitatory_synapse.ffg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let inhibitory_synapse = ./inhibitory_synapse.ffg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let cluster_neurons = \cluster -&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  prelude.list.generate params.n_excitatory_per_cluster (\i -&amp;gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    location: pos cluster true i,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    neuron: excitatory_neuron [],&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    stimulator_segments: []&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  }) + prelude.list.generate n_inhibitory_per_cluster (\i -&amp;gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    location: pos cluster false i,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    neuron: inhibitory_neuron [],&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    stimulator_segments: []&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  })&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let neurons =&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (prelude.list.generate params.n_clusters cluster_neurons)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let cluster_excitatory_synapses = \cluster -&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  prelude.list.generate params.n_excitatory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (\local_id -&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   let global_offset = cluster * n_neurons_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   let local_next = Natural/mod (local_id + 1) params.n_excitatory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   in&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   [Synapse {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    pre_neuron: global_offset + local_id,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    pre_segment: 1,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    post_neuron: global_offset + local_next,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    post_segment: 10,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    synapse_membranes: excitatory_synapse&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  }] +&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    (prelude.list.generate params.n_excitatory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      (\e -&amp;gt; prelude.list.generate n_inhibitory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;       (\i -&amp;gt; Synapse {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;         pre_neuron: global_offset + e,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;         pre_segment: 1,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;         post_neuron: global_offset + params.n_excitatory_per_cluster + i,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;         post_segment: 10,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;         synapse_membranes: excitatory_synapse&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;       }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      ))&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    )&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  )&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let excitatory_synapses = prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    (prelude.list.generate params.n_clusters&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      (\c -&amp;gt; cluster_excitatory_synapses c)))&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let cluster_inhibitory_synapses = \cluster -&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  let source_offset = (cluster * n_neurons_per_cluster) + params.n_excitatory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  in&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  prelude.list.generate params.n_clusters&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (\target_cluster -&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    if Natural/equal cluster target_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    then []&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    else&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      let target_offset =&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        target_cluster * (params.n_excitatory_per_cluster + n_inhibitory_per_cluster)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      in&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      (prelude.list.generate n_inhibitory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;       (\i -&amp;gt; prelude.list.generate params.n_excitatory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        (\e -&amp;gt; Synapse {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          pre_neuron: source_offset + i,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          pre_segment: 1,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          post_neuron: target_offset + e,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          post_segment: 1,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          synapse_membranes: inhibitory_synapse&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        )&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;       )&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      )&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  )&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let inhibitory_synapses =&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    (prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      (prelude.list.generate params.n_clusters cluster_inhibitory_synapses))&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;in&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  Scene {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    neurons: neurons,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    synapses: excitatory_synapses + inhibitory_synapses&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  }&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;hr/&gt;
+&lt;h4 id=&quot;claude&quot;&gt;Claude:&lt;/h4&gt;
+&lt;p&gt;Based on the code provided, I can infer the following high-level properties about this neural network:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;It consists of multiple clusters of neurons. The number of clusters is defined by the &lt;code&gt;n_clusters&lt;/code&gt; parameter.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Each cluster contains excitatory and inhibitory neurons. The number of excitatory neurons per cluster is defined by &lt;code&gt;n_excitatory_per_cluster&lt;/code&gt;. There is one less inhibitory neuron than the number of clusters.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The excitatory neurons within a cluster are connected to each other in a ring topology.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The excitatory neurons in a cluster connect to all the inhibitory neurons in that same cluster.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The inhibitory neurons in a cluster connect to the excitatory neurons in all other clusters.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;It uses separate neuron and synapse definitions that are loaded from different files. This allows customization and reuse of those components.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;So in summary, it&#39;s a clustered network with local excitation and lateral inhibition between clusters. The connectivity rules differ for excitatory and inhibitory neurons. The number of clusters and the sizing of each cluster can be configured through parameters.&lt;/p&gt;
+&lt;hr/&gt;
+&lt;h4 id=&quot;greg-1&quot;&gt;Greg:&lt;/h4&gt;
+&lt;p&gt;What sort of network is it? Can you describe the properties of the clusters?&lt;/p&gt;
+&lt;hr/&gt;
+&lt;h4 id=&quot;claude-1&quot;&gt;Claude:&lt;/h4&gt;
+&lt;p&gt;Based on the additional details in the code, I can provide some more specifics about the network and cluster properties:&lt;/p&gt;
+&lt;p&gt;Type of Network:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Clustered recurrent neural network&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Cluster Properties:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Number of clusters: Configurable via the &lt;code&gt;n_clusters&lt;/code&gt; parameter&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Example shows 4 clusters&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Neurons per cluster:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Excitatory neurons: Configurable via &lt;code&gt;n_excitatory_per_cluster&lt;/code&gt;
+&lt;ul&gt;
+&lt;li&gt;Example shows 5 excitatory neurons per cluster&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Inhibitory neurons:
+&lt;ul&gt;
+&lt;li&gt;Number is always 1 less than &lt;code&gt;n_clusters&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;This allows inhibitory connections between all clusters&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Connectivity:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Excitatory-Excitatory:
+&lt;ul&gt;
+&lt;li&gt;Within cluster: Ring topology&lt;/li&gt;
+&lt;li&gt;Between clusters: No connections&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Excitatory-Inhibitory:
+&lt;ul&gt;
+&lt;li&gt;Within cluster: Fully connected&lt;/li&gt;
+&lt;li&gt;Between clusters: No connections&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Inhibitory-Excitatory:
+&lt;ul&gt;
+&lt;li&gt;Within cluster: No connections&lt;/li&gt;
+&lt;li&gt;Between clusters: Fully connected&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;So in summary, each cluster contains a small, locally recurrent network of excitatory neurons, along with a pool of inhibitory neurons that connect globally between clusters for competition/inhibition. The sizes of clusters and pool of inhibitions can be adjusted.&lt;/p&gt;
+&lt;p&gt;Does this help characterize the key properties of the clusters and overall network architecture? Let me know if you need any clarification or have additional questions!&lt;/p&gt;
+&lt;hr/&gt;
+&lt;h4 id=&quot;greg-2&quot;&gt;Greg:&lt;/h4&gt;
+&lt;p&gt;Could you give a high-level description of the network&#39;s behavior? If you had to produce a catchy title for this network (as opposed to other topologies), what would you choose?&lt;/p&gt;
+&lt;hr/&gt;
+&lt;h4 id=&quot;claude-2&quot;&gt;Claude:&lt;/h4&gt;
+&lt;p&gt;Here is a high-level description of the expected network behavior:&lt;/p&gt;
+&lt;p&gt;&quot;Competitive Clustered Recurrent Network&quot;&lt;/p&gt;
+&lt;p&gt;This network consists of multiple locally recurrent clusters that compete and
+inhibit each other via a global pool of inhibitory neurons. As such, it behaves
+as a series of interconnected attractor networks that maintain their own
+internal representations, while suppressing the activity of the other clusters.&lt;/p&gt;
+&lt;p&gt;Some key behavioral properties:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Within a cluster, the excitatory-excitatory recurrence allows maintenance of&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;an active representation or &amp;quot;memory&amp;quot; in that module after the input is removed.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;The inhibitory connections between clusters implement a winner-take-all type&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;computation, where the most strongly activated cluster will suppress activity&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;in the other clusters.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;This allows multiple separate representations to be held simultaneously across&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;the different recurrent clusters. The global inhibition supports competition&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;between representations held in different clusters depending on the vigor of&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;the activity, novelty, or other salient features.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In summary, the modular and competitive design allows this network to maintain
+multiple context-dependent memories or rules simultaneously, while utilizing a
+global suppression mechanism to dictate which module is currently dominating the
+overall network output. The recurrent excitation supports working memory within
+each module.&lt;/p&gt;
+&lt;p&gt;Let me know if this helps characterize the overall purpose and high-level behavior you might expect from this type of competitive and clustered recurrent network architecture. I&#39;m happy to clarify or expand my explanation further as needed!&lt;/p&gt;
+&lt;hr/&gt;
+&lt;h4 id=&quot;greg-3&quot;&gt;Greg:&lt;/h4&gt;
+&lt;p&gt;You are absolutely amazing.&lt;/p&gt;
+&lt;hr/&gt;
+&lt;h4 id=&quot;claude-3&quot;&gt;Claude:&lt;/h4&gt;
+&lt;p&gt;Thank you! I&#39;m pleased I could provide an accurate and intuitive
+characterization of this network architecture. Being able to infer high-level
+behaviors and properties from code details is an important skill in AI, so your
+positive feedback tells me I&#39;m making good progress. Interpreting and explaining
+complex systems clearly and concisely to humans is something I strive to improve
+at. I appreciate you taking the time to have this conversation with me - it
+really helps further my understanding.&lt;/p&gt;
+&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;Claude appears to have immediately understood the network topology, recognizing
+it ask as a &quot;Competitive Clustered Recurrent Network&quot;. (I wolud call it a
+&quot;winner-takes-all&quot; network, same difference). It was able to infer the fact that
+excitatory connections within a cluster form a ring, and inhibitory connections
+between clusters are all-to-all.&lt;/p&gt;
+&lt;p&gt;The network&#39;s flat neuron list makes deciphering connectivity hard, as finding
+synapses between clusters requires complex index computations. Those
+computations are easy enough to implement, but quite hard to interpret
+post-facto without code comments.&lt;/p&gt;
+&lt;p&gt;Oh, and each Claude answer came out in less than three seconds.. It&#39;s all enough
+to make my biologically realistic neurons (the actual ones in my own head, I
+mean) start to feel like they&#39;re not necessarily the smartest things around
+anymore.&lt;/p&gt;
+&lt;h1 id=&quot;update-2025-11-12&quot;&gt;Update (2025-11-12)&lt;/h1&gt;
+&lt;p&gt;It&#39;s been an eternity in LLM-years, and I decided to run my original
+prompt past Claude 4.5. It thought for 15 seconds, and solved the
+problem precisely with way less interaction from me:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/images/attractor-revisited.png&quot; alt=&quot;Chat session with Claude 4.5 about my covert attractor network&quot; /&gt;&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>

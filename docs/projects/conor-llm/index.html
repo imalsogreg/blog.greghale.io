@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" dir="auto">
+    <head>
+          <meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Full Duplex LLMs</title>
+
+
+<meta name="keywords" content="programming, AI, haskell, health">
+
+
+
+<meta name="description" content="Personal blog of Greg Hale">
+
+
+
+
+
+<link rel="canonical" href="https://blog.greghale.io/projects/conor-llm/">
+
+
+<link rel="stylesheet" href="https://blog.greghale.io/css/includes/scroll-bar.css">
+<link rel="stylesheet" href="https://blog.greghale.io/css/styles.css">
+<link rel="stylesheet" href="https://blog.greghale.io/css/override.css">
+
+
+
+
+
+
+
+<link rel="alternate" type="application/rss+xml" title="RSS" href="https://blog.greghale.io/rss.xml">
+
+
+
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+    </style>
+    
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+    
+</noscript>
+
+
+
+
+
+
+
+ 
+<link rel="stylesheet" href="https://blog.greghale.io/css/custom.css" />
+ 
+    </head>
+    <body
+        class=""
+        id="top"
+    >
+         
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://blog.greghale.io" accesskey="h" title="Greg Hale&#39;s Blog (Alt + H)">
+                Greg Hale&#39;s Blog
+            </a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <ul class="lang-switch">
+                    <li></li>
+                </ul>
+            </div>
+        </div>
+        
+        <ul id="menu">
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/posts" title="Posts" >
+                    <span>Posts</span>
+                    
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/projects" title="Projects" >
+                    <span>Projects</span>
+                    
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/pages/about" title="About" >
+                    <span>About</span>
+                    
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/tags" title="Tags" >
+                    <span>Tags</span>
+                    
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/rss.xml" title="RSS" >
+                    <span>RSS</span>
+                    
+                </a>
+            </li>
+            
+        </ul>
+        
+    </nav>
+</header>
+ 
+        <main class="main">
+            
+<article class="post-single">
+    <header class="post-header">
+        <div class="breadcrumbs">
+            <a href="https://blog.greghale.io">Home</a>&nbsp;»&nbsp;
+            <a href="https://blog.greghale.io/posts/">Posts</a
+            >&nbsp;»&nbsp;
+            <a href="https://blog.greghale.io/projects/conor-llm/">Full Duplex LLMs</a>
+        </div>
+        <h1 class="post-title">Full Duplex LLMs</h1>
+        
+        <div class="post-meta">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<span title="2025-12-13 00:00:00 +0000">December 13, 2025</span>&nbsp;·&nbsp;3 min
+</div>
+    </header>
+    
+    <div class="post-content"><h2 id="overview">Overview</h2>
+<p>LLM Chatbots are implemented on top of a single-speaker foundation.
+A new foundation modeled on two streams of tokens, one for each speaker,
+could allow the generation of more natural conversations, with both
+parties able to interrupt the other, pause, and react to pauses. This
+architecture may also support more interesting world models in the LLM.</p>
+<h2 id="motivation">Motivation</h2>
+<p>We want to train a full-duplex LLM, an LLM that models its own generated
+stream simultaneously with a stream of tokens from the user. In this arrangement,
+an LLM would not have to wait for the user to finish sending a chunk of tekt to the model
+before the model begins responding, and the user would not have to wait
+for the model to finish before they begin talking.</p>
+<p>Full-duplex systems are not just more analogous to human natural dialogue,
+they also allow better modeling of human-computer interactions. For instance,
+when a human coder types the name of a variable and then pauses, their IDE
+can inform them of the class fields available to that object. The fields are
+presented in a menu that the human can navigate with arrow keys to make a
+choice. Modeling this interaction with tool calling would require the LLM
+to produce a program fragment, and then a tool call requesting the variable
+completions, and then to resume authoring code in a subsequent LLM inference
+with its context extended with the result of that tool call. The full-duplex
+interface achieves "multi-turn" interactions in a single call.</p>
+<p>From the perspective of the AI researcher, we want to understand the impact
+of full-duplex training on the LLM's world model. Do the two separate streams
+encourage a different internal organization of thought than the current
+regime of fine tuning a turn-base script on top of largely "monologued"
+pretraining?</p>
+<p>Lastly, we might anticipate that LLM interfaces will experience more
+pressure for low-latency responses in the future. Full-duplex communication
+may be required for efficiently communicating in settings where brief
+interruption and resumption are more efficient than letting each speaker's
+turn run to completion.</p>
+<h2 id="status-quo-half-duplex">Status Quo (half-duplex)</h2>
+<p>Mainstream chatbots are half-duplex systems. They support communication in
+both directions but not at the same time. This is a result of both their
+training and their user interface.</p>
+<p>Chatbots are first pretrained to generate monologues in a single token stream.
+They are then fine tuned to produce a "monologue" in the form of a script,
+with control characters indicating who is currently speaking.</p>
+<p>This is a good match to their interface: a web UI with a text input, or
+a web API with a parameter for the user query. Each UI input or user
+query is marked as "&lt;|user|&gt;" by the interface, sent to the LLM,
+and appended to the context, followed by "&lt;|assistant|&gt;".
+The LLM then generates the tokens for the assistant, and returns this
+to the user.</p>
+<p>The half-duplex system does not naturally allow both the assistant and
+the user to speak simultaneously, ruling out several modes of interaction
+found in natural conversation, as well as several forms of human-computer
+interaction. For example:</p>
+<ul>
+<li><strong>Interjection &amp; interruption</strong>: These are second-class patterns in
+chatbots. They can only be implemented by short-circuiting the LLM's
+response and patching the token stream. The LLM itself is not signaled
+than an interruption has happened. Conversely there is no way for
+the LLM to interrupt the user.</li>
+<li><strong>Timed pausing</strong>: For an LLM, time stops between response and subsequent
+request. Tokens from the LLM can not come to the user un-prompted.</li>
+</ul>
+<h2 id="prior-art">Prior Art</h2>
+<ul>
+<li><a rel="external" href="https://arxiv.org/abs/2410.00037v2">Moshi: a speech-to-text foundation model for real-time dialogue</a>.
+Alexandre Défossez, Laurent Mazaré, Manu Orsini, Amélie Royer, Patrick Pérez, Hervé Jégou, Edouard Grave, Neil Zeghidour. Sept 2024</li>
+<li><a rel="external" href="https://arxiv.org/abs/2409.15594">Beyond Turn-Based Interfaces: Synchronous LLMs as Full-Duplex Dialogue Agents</a>.
+Bandhav Veluri, Benjamin N Peloquin, Bokai Yu, Hongyu Gong, Shyamnath Gollakota. Sept 2024.</li>
+</ul>
+<h2 id="tech-stack">Tech Stack</h2>
+<h2 id="how-to-contribute">How to Contribute</h2>
+<ol>
+<li>Reach out by email ( imalsogreg@gmail.com ).</li>
+<li>Check out the <a rel="external" href="https://github.com/imalsogreg/conor-llm">GitHub repository</a>.</li>
+</ol>
+</div>
+    <footer class="post-footer">
+          
+
+
+<nav class="paginav">
+    
+    
+</nav>
+
+ 
+    </footer>
+</article>
+
+        </main>
+         <footer class="footer">
+    
+    <span>&copy; 2026 <a href="https://blog.greghale.io"></a></span>
+    
+    <span>
+        Powered by
+        <a href="https://www.getzola.org/" rel="noopener noreferrer" target="_blank">Zola</a> &
+        <a href="https://github.com/cydave/zola-theme-papermod" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+
+
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+
+
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+
+
+
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+
+
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerText = 'copy';
+        function copyingDone() {
+            copybutton.innerText = 'copied!';
+            setTimeout(() => {
+                copybutton.innerText = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                var content = codeblock.textContent;
+                if(codeblock.firstChild.tagName == 'TABLE') {
+                    content = Array(...codeblock.firstChild.getElementsByTagName('span')).map((span) => { return span.textContent; }).join('');
+                }
+                navigator.clipboard.writeText(content);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            // td containing LineNos
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            // table containing LineNos and code
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            // code blocks not having highlight as parent class
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+
+
+ 
+    </body>
+</html>

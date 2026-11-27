@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en" dir="auto">
+    <head>
+          <meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>An AI Consciousness Calculator</title>
+
+
+<meta name="keywords" content="programming, AI, haskell, health">
+
+
+
+<meta name="description" content="Analyzing uncertainty when inferring consciousness">
+
+
+
+
+
+<link rel="canonical" href="https://blog.greghale.io/posts/consciousness-calculator/">
+
+
+<link rel="stylesheet" href="https://blog.greghale.io/css/includes/scroll-bar.css">
+<link rel="stylesheet" href="https://blog.greghale.io/css/styles.css">
+<link rel="stylesheet" href="https://blog.greghale.io/css/override.css">
+
+
+
+
+
+
+
+<link rel="alternate" type="application/rss+xml" title="RSS" href="https://blog.greghale.io/rss.xml">
+
+
+
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+    </style>
+    
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+    
+</noscript>
+
+
+
+
+
+
+
+ 
+<link rel="stylesheet" href="https://blog.greghale.io/css/custom.css" />
+ 
+    </head>
+    <body
+        class=""
+        id="top"
+    >
+         
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://blog.greghale.io" accesskey="h" title="Greg Hale&#39;s Blog (Alt + H)">
+                Greg Hale&#39;s Blog
+            </a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <ul class="lang-switch">
+                    <li></li>
+                </ul>
+            </div>
+        </div>
+        
+        <ul id="menu">
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/posts" title="Posts" >
+                    <span>Posts</span>
+                    
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/projects" title="Projects" >
+                    <span>Projects</span>
+                    
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/pages/about" title="About" >
+                    <span>About</span>
+                    
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/tags" title="Tags" >
+                    <span>Tags</span>
+                    
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/rss.xml" title="RSS" >
+                    <span>RSS</span>
+                    
+                </a>
+            </li>
+            
+        </ul>
+        
+    </nav>
+</header>
+ 
+        <main class="main">
+            
+<article class="post-single">
+    <header class="post-header">
+        <div class="breadcrumbs">
+            <a href="https://blog.greghale.io">Home</a>&nbsp;»&nbsp;
+            <a href="https://blog.greghale.io/posts/">Posts</a
+            >&nbsp;»&nbsp;
+            <a href="https://blog.greghale.io/posts/consciousness-calculator/">An AI Consciousness Calculator</a>
+        </div>
+        <h1 class="post-title">An AI Consciousness Calculator</h1>
+        
+        <div class="post-description">Analyzing uncertainty when inferring consciousness</div>
+        
+        <div class="post-meta">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<span title="2026-11-22 00:00:00 +0000">November 22, 2026</span>&nbsp;·&nbsp;5 min
+</div>
+    </header>
+    
+    <div class="post-content"><p>In discussions about whether AI could possibly be conscious, some find the idea absurd while others think it's just around the corner. The difficulty with coming to consensus derives from our lack of a way of reasoning about whether AI can be conscious or not. All we can do is fall back on intuitions based on unspeakable assumptions about something deeply mysterious. We can't easily move forward. There is no way to prove that anyone is conscious besides yourself, you have to make the inferencial leap that you're conscious, and other humans are built like you, so they're likely conscious, too. But that's not a proof. Consciousness is inherently subjective, so proof is hard to come by, thus we are get more stuck when trying to reason about this topic than we do for other topics.</p>
+<p>Despite this impasse, progress <em>can</em> be made. You are able to work probalistically about your neighbor's consciousness, even if you don't have a proof.</p>
+<p>And this is the spirit of the <a rel="external" href="https://calculator.forconsciousness.com">AI Consciousness Calculator</a>. Based on a method described by <a rel="external" href="https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(25)00286-4">Butlin, VanRullin, Chalmers, and others</a>, it estimates the likelihood of any given AI system being conscious, based on your personal views about what consciousness is, how it works, and what its essential features are. You won't get a proof of anything, but you will get a synthesis of your own intuitions about the nature of consciousness and the way those intuitions are realized (or not) by AI systems. It's fuzzy-math in, fuzzy-math out, and perhaps that's the best we can hope for in lieu of the missing formalizations that hinder more concrete forms of progress.</p>
+<p>So how do you measure AI consciousness? We can lay out all the different factors that you believe (or don't) are necessary for a system to be conscious, put them next to each other, and combine them—sort of like a Bayesian network, into one estimate of the likelihood of any given AI system being conscious. That's what this calculator does.</p>
+<p><img src="/images/calculator-screenshot-1.png" alt="Screenshot showing a browser viewing calculator.forconsciousness.com" /></p>
+<h2 id="we-start-out-with-a-stance">We Start Out With a Stance</h2>
+<p>What is it that would make something conscious or not conscious?</p>
+<p>You might think that it's all about the computation that's being done. It doesn't matter what the substrate is, whether it's wet neurons, or whether it's transistors, or whether it's beads on an abacus. Anything that carries out the same computation as our conscious brain will also be conscious. With the consciousness calculator, you can dial in <em>how true</em> you think that is, rather than taking an absolute stance. The likehood you assign to that to feed into the later calculation of our estimate of any given AI system being conscious.</p>
+<p>After this question—is it the computation that makes something conscious?—we can also ask: what is important about the physical structure? Not computation itself, not the inputs and the outputs, but is there something about the way that the matter is arranged that carries out those computations that's important? We don't think that's critical, then we can dial it down. We can say it's all about the computations, not really about the computational structure.</p>
+<p>Now, what about life? Does something have to be alive to be conscious? Whatever your definition of alive is, you can use that definition, because we're talking about your own stance. Later, that stance, too, will be applied to individual AI systems.</p>
+<p>A couple more questions:</p>
+<p>Does there have to be one persisting subject of that aliveness? Or could the aliveness be distributed like in a slime mold or an ant colony? If an ant colony in your view could potentially be conscious as an entity, then you don't need one persisting subject.</p>
+<p>If a system said that it's conscious, and did so against the literal text used in its training corpus, how much does that impact your view that it might be conscious?</p>
+<p>Together, these likelihood estimates define your stance about what it takes to be conscious.</p>
+<h2 id="applying-that-stance-to-individual-ai-systems">Applying That Stance to Individual AI Systems</h2>
+<p>Now, we can talk about different AI systems and whether they align or don't align with your stance on consciousness. Let's talk about the transformer network—the network behind all of our current state-of-the-art LLMs, for an example.</p>
+<p>There are a number of theories about consciousness that can be measured against both your stance and the properties of an AI system. One example is Algorithmic Recurrence, which states that a system must use feedback and recurrent processing in order to generate consciousness, and which is present or absent in Transformer networks depending on exactly how you interpret it. If your statce dictates that the structure of the computing machinery is part of what is responsible for consciousness, and you believe transformers lack algorithmic recurrence (a structural property), then these factors will lower your overall likelhood estimate that transformers networks can be conscious.</p>
+<p>Similarly, do transformers have integrated perceptual representations? Do they have attention? Do they employ predictive coding or predictive processing? Agency and embodiment?</p>
+<p>And finally, if a transformer-based system claimed to be conscious even when these claims are absent from its training data, would that be evidence of consciousness?</p>
+<h2 id="a-summary-likelihood-score">A Summary Likelihood Score</h2>
+<p>We can go through this exercise for a number of stance questions and system factors. At the end of the process, the calculator computes a likelihood score that the given system is conscious or not. With the numbers that we've chosen, we get a likelihood score of 1.5%—it's fairly unlikely that transformers are conscious.</p>
+<p>We can get a sense of what's contributing to that score through this combination computation process in the calculator, using the "Why this number" and "What would change it most" panels.</p>
+<h2 id="why">Why</h2>
+<p>Soon I will write a little bit about why you want want to estimate the likelihood an AI system is
+conscious. I'll link to that from here when I do.</p>
+</div>
+    <footer class="post-footer">
+          
+
+
+<nav class="paginav">
+    
+    <a class="prev" href="https://blog.greghale.io/posts/a-neuroscientists-lament/">
+        <span class="title">« Prev</span>
+        <br>
+        <span>A Neuroscientist&#39;s Lament</span>
+    </a>
+    
+    
+</nav>
+
+ 
+    </footer>
+</article>
+
+        </main>
+         <footer class="footer">
+    
+    <span>&copy; 2026 <a href="https://blog.greghale.io"></a></span>
+    
+    <span>
+        Powered by
+        <a href="https://www.getzola.org/" rel="noopener noreferrer" target="_blank">Zola</a> &
+        <a href="https://github.com/cydave/zola-theme-papermod" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+
+
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+
+
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+
+
+
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+
+
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerText = 'copy';
+        function copyingDone() {
+            copybutton.innerText = 'copied!';
+            setTimeout(() => {
+                copybutton.innerText = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                var content = codeblock.textContent;
+                if(codeblock.firstChild.tagName == 'TABLE') {
+                    content = Array(...codeblock.firstChild.getElementsByTagName('span')).map((span) => { return span.textContent; }).join('');
+                }
+                navigator.clipboard.writeText(content);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            // td containing LineNos
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            // table containing LineNos and code
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            // code blocks not having highlight as parent class
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+
+
+ 
+    </body>
+</html>

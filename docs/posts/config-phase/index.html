@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en" dir="auto">
+    <head>
+          <meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Organizing configs by usage phase</title>
+
+
+<meta name="keywords" content="programming, AI, haskell, health">
+
+
+
+<meta name="description" content="A pattern for connecting configuration data to capabilities">
+
+
+
+
+
+<link rel="canonical" href="https://blog.greghale.io/posts/config-phase/">
+
+
+<link rel="stylesheet" href="https://blog.greghale.io/css/includes/scroll-bar.css">
+<link rel="stylesheet" href="https://blog.greghale.io/css/styles.css">
+<link rel="stylesheet" href="https://blog.greghale.io/css/override.css">
+
+
+
+
+
+
+
+<link rel="alternate" type="application/rss+xml" title="RSS" href="https://blog.greghale.io/rss.xml">
+
+
+
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+    </style>
+    
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+    
+</noscript>
+
+
+
+
+
+
+
+ 
+<link rel="stylesheet" href="https://blog.greghale.io/css/custom.css" />
+ 
+    </head>
+    <body
+        class=""
+        id="top"
+    >
+         
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://blog.greghale.io" accesskey="h" title="Greg Hale&#39;s Blog (Alt + H)">
+                Greg Hale&#39;s Blog
+            </a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <ul class="lang-switch">
+                    <li></li>
+                </ul>
+            </div>
+        </div>
+        
+        <ul id="menu">
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/posts" title="Posts" >
+                    <span>Posts</span>
+                    
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/projects" title="Projects" >
+                    <span>Projects</span>
+                    
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/pages/about" title="About" >
+                    <span>About</span>
+                    
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/tags" title="Tags" >
+                    <span>Tags</span>
+                    
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="https://blog.greghale.io/rss.xml" title="RSS" >
+                    <span>RSS</span>
+                    
+                </a>
+            </li>
+            
+        </ul>
+        
+    </nav>
+</header>
+ 
+        <main class="main">
+            
+<article class="post-single">
+    <header class="post-header">
+        <div class="breadcrumbs">
+            <a href="https://blog.greghale.io">Home</a>&nbsp;»&nbsp;
+            <a href="https://blog.greghale.io/posts/">Posts</a
+            >&nbsp;»&nbsp;
+            <a href="https://blog.greghale.io/posts/config-phase/">Organizing configs by usage phase</a>
+        </div>
+        <h1 class="post-title">Organizing configs by usage phase</h1>
+        
+        <div class="post-description">A pattern for connecting configuration data to capabilities</div>
+        
+        <div class="post-meta">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<span title="2019-10-17 00:00:00 +0000">October 17, 2019</span>&nbsp;·&nbsp;4 min
+</div>
+    </header>
+    
+    <div class="post-content"><h1 id="organizing-configs-by-usage-phase">Organizing configs by usage phase</h1>
+<h2 id="configuration-sprawl">Configuration sprawl</h2>
+<p>Have you found your configuration handling begins to sprawl as you add more
+configuration to your program? This example makes two database connections
+and allows the hostname and logging level to be configured. Imagine how
+<code>main</code> might grow over time as different people follow the patterns they
+find here while adding more parameters.</p>
+<pre class="giallo" style="color: #BABED8; background-color: #0F111A;" ><code data-lang="haskell"><span class="giallo-l"><span>{-#</span><span style="color: #F78C6C;"> LANGUAGE RecordWildCards</span><span style="color: #89DDFF;">,</span><span style="color: #F78C6C;"> DeriveGeneric</span><span style="color: #89DDFF;">,</span><span style="color: #F78C6C;"> DuplicateRecordFields</span><span style="color: #89DDFF;">,</span><span style="color: #F78C6C;"> KindSignatures</span><span> #-}</span></span>
+<span class="giallo-l"><span>{-#</span><span style="color: #F78C6C;"> LANGUAGE MultiParamTypeClasses</span><span style="color: #89DDFF;">,</span><span style="color: #F78C6C;"> DataKinds</span><span style="color: #89DDFF;">,</span><span style="color: #F78C6C;"> TypeFamilies</span><span style="color: #89DDFF;">,</span><span style="color: #F78C6C;"> FunctionalDependencies</span><span> #-}</span></span>
+<span class="giallo-l"><span>{-#</span><span style="color: #F78C6C;"> LANGUAGE AllowAmbiguousTypes</span><span style="color: #89DDFF;">,</span><span style="color: #F78C6C;"> TypeApplications</span><span style="color: #89DDFF;">,</span><span style="color: #F78C6C;"> FlexibleContexts</span><span style="color: #89DDFF;">,</span><span style="color: #F78C6C;"> FlexibleInstances</span><span> #-}</span></span>
+<span class="giallo-l"><span>{-#</span><span style="color: #F78C6C;"> LANGUAGE ScopedTypeVariables</span><span style="color: #89DDFF;">,</span><span style="color: #F78C6C;"> DefaultSignatures</span><span> #-}</span></span>
+<span class="giallo-l"><span style="color: #F78C6C;">import</span><span style="color: #FFCB6B;">           Data.Text</span><span style="color: #89DDFF;">                         (</span><span style="color: #C792EA;">Text</span><span style="color: #89DDFF;">)</span></span>
+<span class="giallo-l"><span style="color: #F78C6C;">import</span><span style="color: #FFCB6B;">           GHC.Generics</span><span style="color: #89DDFF;">                      (</span><span style="color: #C792EA;">Generic</span><span style="color: #89DDFF;">)</span></span>
+<span class="giallo-l"><span style="color: #F78C6C;">import</span><span style="color: #FFCB6B;">           Control.Lens</span></span>
+<span class="giallo-l"><span style="color: #F78C6C;">import qualified</span><span style="color: #FFCB6B;"> Data.Text</span><span style="color: #F78C6C;">                         as</span><span style="color: #FFCB6B;"> Text</span></span>
+<span class="giallo-l"><span style="color: #F78C6C;">import qualified</span><span style="color: #FFCB6B;"> Katip</span></span>
+<span class="giallo-l"><span style="color: #F78C6C;">import qualified</span><span style="color: #FFCB6B;"> Database.PostgreSQL.Simple</span><span style="color: #F78C6C;">        as</span><span style="color: #FFCB6B;"> PG</span></span>
+<span class="giallo-l"><span style="color: #F78C6C;">import qualified</span><span style="color: #FFCB6B;"> Data.Generics.Product.Constraints</span><span style="color: #F78C6C;"> as</span><span style="color: #FFCB6B;"> GenericLens</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #F78C6C;">data</span><span style="color: #C792EA;"> ConfigExample1</span><span style="color: #89DDFF;"> =</span><span> ConfigExample1</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  {</span><span> hostname</span><span style="color: #89DDFF;">   ::</span><span style="color: #C792EA;"> Text</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> userDBUser</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> String</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> userDBPass</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> String</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> userDBDB</span><span style="color: #89DDFF;">   ::</span><span style="color: #C792EA;"> String</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> userDBPort</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> Integer</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> userDBHost</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> String</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> logLevel</span><span style="color: #89DDFF;"> ::</span><span style="color: #FFCB6B;"> Katip.</span><span style="color: #C792EA;">Severity</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> analysisDBUser</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> String</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> analysisDBHost</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> String</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> analysisDBPort</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> Integer</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> analysisDBDB</span><span style="color: #89DDFF;">   ::</span><span style="color: #C792EA;"> String</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> analysisDBPass</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> String</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  }</span><span style="color: #F78C6C;"> deriving</span><span style="color: #89DDFF;"> (</span><span style="color: #C792EA;">Generic</span><span style="color: #89DDFF;">)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #82AAFF;">main</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> IO</span><span style="color: #89DDFF;"> ()</span></span>
+<span class="giallo-l"><span>main </span><span style="color: #89DDFF;">=</span><span style="color: #89DDFF;font-style: italic;"> do</span></span>
+<span class="giallo-l"><span>  ConfigExample1</span><span style="color: #89DDFF;">{</span><span>..</span><span style="color: #89DDFF;">} &lt;-</span><span> loadConfig </span><span style="color: #89DDFF;">&quot;</span><span style="color: #C3E88D;">local.yaml</span><span style="color: #89DDFF;">&quot;</span></span>
+<span class="giallo-l"><span>  print </span><span style="color: #89DDFF;">&quot;</span><span style="color: #C3E88D;">Connecting to User Database</span><span style="color: #89DDFF;">&quot;</span></span>
+<span class="giallo-l"><span>  userDB </span><span style="color: #89DDFF;">&lt;-</span><span style="color: #FFCB6B;"> PG.</span><span>connect </span><span style="color: #FFCB6B;">PG.</span><span>ConnectInfo</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">      {</span><span style="color: #FFCB6B;"> PG.</span><span>connectUser</span><span style="color: #89DDFF;">     =</span><span> userDBUser</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">      ,</span><span style="color: #FFCB6B;"> PG.</span><span>connectHost</span><span style="color: #89DDFF;">     =</span><span> userDBHost</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">      ,</span><span style="color: #FFCB6B;"> PG.</span><span>connectPort</span><span style="color: #89DDFF;">     =</span><span> fromIntegral userDBPort</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">      ,</span><span style="color: #FFCB6B;"> PG.</span><span>connectPassword</span><span style="color: #89DDFF;"> =</span><span> userDBPass</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">      ,</span><span style="color: #FFCB6B;"> PG.</span><span>connectDatabase</span><span style="color: #89DDFF;"> =</span><span> userDBDB</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">      }</span></span>
+<span class="giallo-l"><span style="color: #464B5D;font-style: italic;">  -- ... a block of initialization code</span></span>
+<span class="giallo-l"><span style="color: #464B5D;font-style: italic;">  -- ... maybe written by other team members</span></span>
+<span class="giallo-l"><span style="color: #464B5D;font-style: italic;">  --</span></span>
+<span class="giallo-l"><span>  analysisDB </span><span style="color: #89DDFF;">&lt;-</span><span style="color: #FFCB6B;"> PG.</span><span>connect </span><span style="color: #FFCB6B;">PG.</span><span>ConnectInfo</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">      {</span><span style="color: #FFCB6B;"> PG.</span><span>connectUser</span><span style="color: #89DDFF;">     =</span><span> analysisDBUser</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">      ,</span><span style="color: #FFCB6B;"> PG.</span><span>connectHost</span><span style="color: #89DDFF;">     =</span><span> analysisDBHost</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">      ,</span><span style="color: #FFCB6B;"> PG.</span><span>connectPort</span><span style="color: #89DDFF;">     =</span><span> fromIntegral analysisDBPort</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">      ,</span><span style="color: #FFCB6B;"> PG.</span><span>connectPassword</span><span style="color: #89DDFF;"> =</span><span> analysisDBPass</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">      ,</span><span style="color: #FFCB6B;"> PG.</span><span>connectDatabase</span><span style="color: #89DDFF;"> =</span><span> analysisDBDB</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">      }</span><span>  </span></span>
+<span class="giallo-l"><span>  runBusinessLogic analysisDB userDB logLevel </span><span style="color: #89DDFF;">(</span><span style="color: #FFCB6B;">Text.</span><span>unpack hostname</span><span style="color: #89DDFF;">)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>runBusinessLogic</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ::</span><span style="color: #FFCB6B;"> PG.</span><span style="color: #C792EA;">Connection</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  -&gt;</span><span style="color: #FFCB6B;"> PG.</span><span style="color: #C792EA;">Connection</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  -&gt;</span><span style="color: #FFCB6B;"> Katip.</span><span style="color: #C792EA;">Severity</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  -&gt;</span><span style="color: #C792EA;"> String</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  -&gt;</span><span style="color: #C792EA;"> IO</span><span style="color: #89DDFF;"> ()</span></span>
+<span class="giallo-l"><span>runBusinessLogic userDB analysisDB logLevel myHostname </span><span style="color: #89DDFF;">=</span><span style="color: #89DDFF;font-style: italic;"> do</span></span>
+<span class="giallo-l"><span>  undefined</span></span></code></pre>
+<p>What problems will we run into as we try to scale this program up?</p>
+<ul>
+<li><strong>Flat format</strong> Without organization, it's easy for config files
+and their parsers to become confusing</li>
+<li><strong>Unchecked Redundancy</strong> The fields of <code>ConfigExample1</code> correspond to
+the arguments of <code>runBusinessLogic</code>, but the correspondence is
+loose (we have a collection of <code>Text</code> and <code>Int</code> fields in the config
+but a <code>PG.Connection</code> in the arguments.</li>
+<li><strong>Ad-hoc resource acquisition</strong> The code used for reading config fields
+and creating resources from them can get messy quickly</li>
+</ul>
+<h2 id="organizing-configuration">Organizing configuration</h2>
+<p>We can address these problems and add a lot of structure to our
+configuration. Let's start by drawing a connection between
+the configuration phase, and the running phase. We'll start by
+using a single configuration type that abstracts over the <em>phase</em>
+at which it is used:</p>
+<pre class="giallo" style="color: #BABED8; background-color: #0F111A;" ><code data-lang="haskell"><span class="giallo-l"><span style="color: #F78C6C;">data</span><span style="color: #C792EA;"> ConfigF</span><span style="color: #89DDFF;"> (</span><span>p</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> Phase</span><span style="color: #89DDFF;">) =</span><span> Config</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  {</span><span> userDB</span><span style="color: #89DDFF;">     ::</span><span style="color: #C792EA;"> AtPhase</span><span> p</span><span style="color: #FFCB6B;"> PG.</span><span style="color: #C792EA;">Connection</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> analysisDB</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> AtPhase</span><span> p</span><span style="color: #FFCB6B;"> PG.</span><span style="color: #C792EA;">Connection</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> hostname</span><span style="color: #89DDFF;">   ::</span><span style="color: #C792EA;"> Text</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  ,</span><span> logLevel</span><span style="color: #89DDFF;">   ::</span><span style="color: #FFCB6B;"> Katip.</span><span style="color: #C792EA;">Severity</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  }</span><span style="color: #F78C6C;"> deriving</span><span style="color: #89DDFF;"> (</span><span style="color: #C792EA;">Generic</span><span style="color: #89DDFF;">)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #F78C6C;">type</span><span style="color: #C792EA;"> Config</span><span style="color: #89DDFF;">    =</span><span style="color: #C792EA;"> ConfigF</span><span style="color: #89DDFF;"> &#39;</span><span style="color: #C792EA;">ConfigTime</span></span>
+<span class="giallo-l"><span style="color: #F78C6C;">type</span><span style="color: #C792EA;"> Resources</span><span style="color: #89DDFF;"> =</span><span style="color: #C792EA;"> ConfigF</span><span style="color: #89DDFF;"> &#39;</span><span style="color: #C792EA;">RunTime</span></span></code></pre>
+<p>Some of our configuration fields are regular Haskell datatypes, like
+<code>Text</code> and <code>Katip.Severity</code>. These values are specified and used in
+the same way. But the <code>userDB</code> and <code>analysisDB</code> fields are defined
+in terms of <code>Phase</code> and <code>AtPhase</code>, which we are about to define.</p>
+<p>Accepting some complexity here allows us to share a single type definition
+for specifying two things (a) the configuration <em>data</em> and (b) the
+configuration <em>result</em>, in one go.</p>
+<p>Our <code>main</code> function will look more like this:</p>
+<pre class="giallo" style="color: #BABED8; background-color: #0F111A;" ><code data-lang="haskell"><span class="giallo-l"><span>main&#39; </span><span style="color: #89DDFF;">=</span><span style="color: #89DDFF;font-style: italic;"> do</span></span>
+<span class="giallo-l"><span style="color: #82AAFF;">  cfg</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> Config</span><span style="color: #89DDFF;">    &lt;-</span><span> loadConfig </span><span style="color: #89DDFF;">&quot;</span><span style="color: #C3E88D;">local.yaml</span><span style="color: #89DDFF;">&quot;</span></span>
+<span class="giallo-l"><span style="color: #82AAFF;">  res</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> Resources</span><span style="color: #89DDFF;"> &lt;-</span><span> buildConfig cfg</span></span>
+<span class="giallo-l"><span>  runBusinessLogic&#39; res</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #82AAFF;">runBusinessLogic&#39;</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> Resources</span><span style="color: #89DDFF;"> -&gt;</span><span style="color: #C792EA;"> IO</span><span style="color: #89DDFF;"> ()</span></span>
+<span class="giallo-l"><span>runBusinessLogic&#39; </span><span style="color: #89DDFF;">=</span><span> undefined</span></span></code></pre>
+<p>Whether the added complexity is worth it depends on a few things.</p>
+<ul>
+<li><strong>Configuration complexity</strong> If your configuration is simple,
+then you don't benefit from deduplicating the configuration
+and runtime types</li>
+<li><strong>Complexity budget</strong> We'll be adding a typeclass and
+a type family. If there are other aspects of your codebase
+that use your complexity budget, or if the budget is low
+for other reasons, then it's best to treat this technique
+as a fun curiosity. Use your budget on something with a
+higher power-to-weight ratio, like <a rel="external" href="https://dhall-lang.org">dhall</a></li>
+</ul>
+<p>Let's build the required machinery.</p>
+<p>First, we use <code>DataKinds</code> to
+define a new kind <code>Phase</code>
+inhabited by two types <code>'ConfigTime</code> and <code>'RunTime</code>
+to specialize our application's configuration for one phase or the other.</p>
+<pre class="giallo" style="color: #BABED8; background-color: #0F111A;" ><code data-lang="haskell"><span class="giallo-l"><span style="color: #F78C6C;">data</span><span style="color: #C792EA;"> Phase</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  =</span><span> ConfigTime</span></span>
+<span class="giallo-l"><span style="color: #89DDFF;">  |</span><span> RunTime</span></span></code></pre>
+<p>Next, a type family will let us associate a configuration type
+to a runtime type for some particular resource.</p>
+<pre class="giallo" style="color: #BABED8; background-color: #0F111A;" ><code data-lang="haskell"><span class="giallo-l"><span style="color: #F78C6C;">class</span><span style="color: #C792EA;"> HasPhases</span><span> t</span><span style="color: #F78C6C;"> where</span></span>
+<span class="giallo-l"><span style="color: #F78C6C;">  type</span><span style="color: #C792EA;"> AtPhase</span><span style="color: #89DDFF;"> (</span><span>p</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> Phase</span><span>) t</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #F78C6C;">instance</span><span style="color: #C792EA;"> HasPhases</span><span style="color: #FFCB6B;"> PG.</span><span style="color: #C792EA;">Connection</span><span style="color: #F78C6C;"> where</span></span>
+<span class="giallo-l"><span style="color: #F78C6C;">  type</span><span style="color: #C792EA;"> AtPhase</span><span style="color: #89DDFF;"> &#39;</span><span style="color: #C792EA;">ConfigTime</span><span style="color: #FFCB6B;"> PG.</span><span style="color: #C792EA;">Connection</span><span style="color: #89DDFF;"> =</span><span style="color: #FFCB6B;"> PG.</span><span style="color: #C792EA;">ConnectInfo</span></span>
+<span class="giallo-l"><span style="color: #F78C6C;">  type</span><span style="color: #C792EA;"> AtPhase</span><span style="color: #89DDFF;"> &#39;</span><span style="color: #C792EA;">RunTime</span><span style="color: #FFCB6B;">    PG.</span><span style="color: #C792EA;">Connection</span><span style="color: #89DDFF;"> =</span><span style="color: #FFCB6B;"> PG.</span><span style="color: #C792EA;">Connection</span></span></code></pre>
+<p>Another typeclass allows the construction of a resource
+from its configuration data. The two type parameters correspond
+to the configtime and runtime types.</p>
+<pre class="giallo" style="color: #BABED8; background-color: #0F111A;" ><code data-lang="haskell"><span class="giallo-l"><span style="color: #F78C6C;">class</span><span style="color: #C792EA;"> ToRuntime</span><span> cty rty</span><span style="color: #F78C6C;"> where</span></span>
+<span class="giallo-l"><span style="color: #82AAFF;">  toRuntime</span><span style="color: #89DDFF;"> ::</span><span> cty</span><span style="color: #89DDFF;"> -&gt;</span><span style="color: #C792EA;"> IO</span><span> rty</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #89DDFF;font-style: italic;">-- |</span><span style="color: #464B5D;font-style: italic;"> Catch-all instance for regular (not phase-specific) types</span></span>
+<span class="giallo-l"><span style="color: #F78C6C;">instance</span><span style="color: #C792EA;"> ToRuntime</span><span> ty ty</span><span style="color: #F78C6C;"> where</span></span>
+<span class="giallo-l"><span>  toRuntime </span><span style="color: #89DDFF;">=</span><span> return</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #F78C6C;">instance</span><span style="color: #C792EA;"> ToRuntime</span><span style="color: #FFCB6B;"> PG.</span><span style="color: #C792EA;">ConnectInfo</span><span style="color: #FFCB6B;"> PG.</span><span style="color: #C792EA;">Connection</span><span style="color: #F78C6C;"> where</span></span>
+<span class="giallo-l"><span>  toRuntime </span><span style="color: #89DDFF;">=</span><span style="color: #FFCB6B;"> PG.</span><span>connect</span></span></code></pre>
+<p>There is a catch-all instance for cases when the configtime
+type is the same as the runtime type. When we eventually
+process our configuration record, the catch-all instance will
+apply to any field with a regular type, like our
+<code>hostname</code> field. (It would also match any
+<code>AtPhase</code> fields where configtime type is equal
+to the runtime type.. but if we ever use <code>AtPhase</code>,
+we would do that <em>in order to</em> let the types differ
+across phases, so we won't encounter this case. Sorry for
+the aside, I hope it makes sense)</p>
+<h2 id="generic-lens">generic-lens</h2>
+<p>In order to have our <code>buildConfig</code> function, we
+will use some fabulous magic from
+<a rel="external" href="http://hackage.haskell.org/package/generic-lens">generic-lens</a>.
+Specifically, <a rel="external" href="http://hackage.haskell.org/package/generic-lens-1.2.0.1/docs/Data-Generics-Product-Constraints.html#v:constraints"><code>constraints</code></a>
+allows us to traverse a record, applying an effectful function
+at every field with a type satisfying some particular constraint.</p>
+<p>We choose that constraint to be our <code>ToRuntime</code> class.</p>
+<p>Now we can write <code>buildConfig</code> without repeating any
+details about the internals of our configuration record.</p>
+<pre class="giallo" style="color: #BABED8; background-color: #0F111A;" ><code data-lang="haskell"><span class="giallo-l"><span style="color: #82AAFF;">buildConfig</span><span style="color: #89DDFF;"> ::</span><span style="color: #C792EA;"> ConfigF ConfigTime</span><span style="color: #89DDFF;"> -&gt;</span><span style="color: #C792EA;"> IO</span><span style="color: #89DDFF;"> (</span><span style="color: #C792EA;">ConfigF RunTime</span><span style="color: #89DDFF;">)</span></span>
+<span class="giallo-l"><span>buildConfig </span><span style="color: #89DDFF;">=</span><span style="color: #FFCB6B;"> GenericLens.</span><span>constraints </span><span style="color: #89DDFF;">@</span><span style="color: #C792EA;">ToRuntime</span><span> toRuntime</span></span></code></pre><h2 id="summing-up">Summing up</h2>
+<p>Summing up, we have removed a few types of duplication and
+informality from the process of building runtime resources
+from configuration data.</p>
+<p>We parameterized a single configuration record by the
+phase, either configuration time or runtime.</p>
+<p>And we concentrated the work of instantiating a runtime
+resource record from the configuration record into a very generic
+function.</p>
+<p>Was it worth it? In effect, we sacrificed <code>Haskell98</code>'s
+simplicity at the altar of the DRY (Don't Repeat Yourself)
+principle. Repetition is legitimately dangerous, especially
+in a codebase with multiple authors, written in a language
+where type safety encourages us to skimp on testing. The
+competing interests here (redundancy vs. complexity) depend
+on just how much redundancy you are cleaning up.</p>
+<p>Thanks to Sarah Brofeldt (<a rel="external" href="https://github.com/srhb">@srhb</a>),
+who fleshed out the idea with me and did much of the implementation.
+Simple as it may look, we had to explore quite a few paths before
+we found this solution.</p>
+<p>Thanks also to K.A. Buhr for his very helpful
+<a rel="external" href="https://stackoverflow.com/questions/51388962/how-to-derive-generic-traversals-that-involve-a-type-family/51409436#51409436">answer</a> on StackOverflow.
+<a rel="external" href="https://github.com/rossabaker">Ross Baker</a>
+read a draft of this post and gave great suggestions
+for improvement - Thanks!</p>
+<h2 id="related-work">Related work</h2>
+<ul>
+<li><a rel="external" href="https://www.microsoft.com/en-us/research/uploads/prod/2016/11/trees-that-grow.pdf">Trees that Grow</a></li>
+<li><a rel="external" href="https://reasonablypolymorphic.com/blog/higher-kinded-data/">Higher-Kinded Data</a></li>
+</ul>
+</div>
+    <footer class="post-footer">
+        
+        <ul class="post-tags">
+            
+            <li>
+                <a href="https://blog.greghale.io/tags/haskell/"
+                    >Haskell</a
+                >
+            </li>
+            
+        </ul>
+          
+
+
+<nav class="paginav">
+    
+    
+    <a class="next" href="https://blog.greghale.io/posts/typechecking-posts/">
+        <span class="title">Next »</span>
+        <br>
+        <span>Typechecking code in a Hakyll blog</span>
+    </a>
+    
+</nav>
+
+ 
+    </footer>
+</article>
+
+        </main>
+         <footer class="footer">
+    
+    <span>&copy; 2026 <a href="https://blog.greghale.io"></a></span>
+    
+    <span>
+        Powered by
+        <a href="https://www.getzola.org/" rel="noopener noreferrer" target="_blank">Zola</a> &
+        <a href="https://github.com/cydave/zola-theme-papermod" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+
+
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+
+
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+
+
+
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+
+
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerText = 'copy';
+        function copyingDone() {
+            copybutton.innerText = 'copied!';
+            setTimeout(() => {
+                copybutton.innerText = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                var content = codeblock.textContent;
+                if(codeblock.firstChild.tagName == 'TABLE') {
+                    content = Array(...codeblock.firstChild.getElementsByTagName('span')).map((span) => { return span.textContent; }).join('');
+                }
+                navigator.clipboard.writeText(content);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            // td containing LineNos
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            // table containing LineNos and code
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            // code blocks not having highlight as parent class
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+
+
+ 
+    </body>
+</html>

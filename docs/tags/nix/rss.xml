@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Greg Hale&#39;s Blog - nix</title>
+      <link>https://blog.greghale.io</link>
+      <description>Personal blog of Greg Hale</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="https://blog.greghale.io/tags/nix/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Sun, 20 Oct 2019 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Typechecking code in a Hakyll blog</title>
+          <pubDate>Sun, 20 Oct 2019 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/typechecking-posts/</link>
+          <guid>https://blog.greghale.io/posts/typechecking-posts/</guid>
+          <description xml:base="https://blog.greghale.io/posts/typechecking-posts/">&lt;h1 id=&quot;typechecking-code-in-a-hakyll-blog&quot;&gt;Typechecking code in a Hakyll blog&lt;/h1&gt;
+&lt;p&gt;After years of programming in Haskell, my natural ability to
+scrutinize my code for type errors (and even more mundane things,
+like parse errors and spelling errors) has atrophied. Usually
+my friends &lt;code&gt;ghc&lt;/code&gt; and &lt;code&gt;ghcid&lt;/code&gt; take care of this for me so I can
+think about other things.&lt;/p&gt;
+&lt;p&gt;Recovering this workflow when writing &lt;em&gt;blog posts&lt;/em&gt; took a little
+time.&lt;/p&gt;
+&lt;h2 id=&quot;literate-haskell&quot;&gt;Literate Haskell&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;Hakyll&lt;/code&gt; handles Literate Haskell files already - you don&#39;t have
+to do any work. Just create a file in &lt;code&gt;posts/&lt;/code&gt; with the &lt;code&gt;.lhs&lt;/code&gt;
+file extension.&lt;/p&gt;
+&lt;p&gt;The format is described well in the
+&lt;a rel=&quot;external&quot; href=&quot;https://wiki.haskell.org/Literate_programming&quot;&gt;Haskell Wiki&lt;/a&gt;.
+The only features I&#39;ve used so far are&lt;/p&gt;
+&lt;h3 id=&quot;code-blocks&quot;&gt;Code blocks&lt;/h3&gt;
+&lt;p&gt;Most of my code blocks are long, so I prefer the latex-like
+command over bird-tracks&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;latex&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;begin&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;{&lt;/span&gt;&lt;span style=&quot;font-style: italic;&quot;&gt;code&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;example = do&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  x &amp;lt;- getTheX&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  useX x&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;end&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;{&lt;/span&gt;&lt;span style=&quot;font-style: italic;&quot;&gt;code&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;hidden-imports&quot;&gt;Hidden imports&lt;/h3&gt;
+&lt;p&gt;Of course we need to import some modules if &lt;code&gt;ghc&lt;/code&gt; is to
+typecheck our &lt;code&gt;.lhs&lt;/code&gt; file. Since the imports are often not
+important to the explanation in the blog, I hide them.&lt;/p&gt;
+&lt;p&gt;Imaginary functions that I will later use in the blog post
+but which aren&#39;t important to the topic at hand can be defined
+here, too.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;latex&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;long&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;def&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;ignore&lt;/span&gt;&lt;span&gt;#1{}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;ignore&lt;/span&gt;&lt;span&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;begin&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;{&lt;/span&gt;&lt;span style=&quot;font-style: italic;&quot;&gt;code&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;{-# LANGUAGE ScopedTypeVariables, OverloadedStrings, TypeApplications #-}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;import qualified Servant.Server as Servant&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;import Servant.API ((:&amp;lt;|&amp;gt;), (:&amp;gt;))&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;import qualified Database.PostgreSQL.Simple as PG&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;processInputs :: Inputs -&amp;gt; IO Outputs&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;processInputs = undefined&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;end&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;{&lt;/span&gt;&lt;span style=&quot;font-style: italic;&quot;&gt;code&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;nix-shell&quot;&gt;nix-shell&lt;/h2&gt;
+&lt;p&gt;A separate &lt;code&gt;nix-shell&lt;/code&gt; is available for every post, in &lt;code&gt;shells.nix&lt;/code&gt;.
+At the top of this file is a record that maps post names to the names
+of &lt;code&gt;Haskell&lt;/code&gt; packages that I need to have in scope. There&#39;s only one
+entry at the time of writing, because I only have one Literate Haskell
+blog post:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;nix&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;let&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;  shellPkgs&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; =&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;    {&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; config-phases&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; = [&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;generic-lens&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;lens&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;postgresql-simple&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;katip&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot;]; };&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Later in the file, these lists are turned into derivations, so that I
+can say&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt;nix-shell&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt; ./shells.nix -A config-phases&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;  --run&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;ghcid --command &amp;quot;ghci posts/2019-10-17-config-phase.lhs&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;and now &lt;code&gt;ghcid&lt;/code&gt; is recompiling my post and showing me the type errors
+every time the post is saved.&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>

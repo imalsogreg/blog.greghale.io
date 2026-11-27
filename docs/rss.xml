@@ -1,0 +1,1978 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Greg Hale&#39;s Blog</title>
+      <link>https://blog.greghale.io</link>
+      <description>Personal blog of Greg Hale</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="https://blog.greghale.io/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Sun, 22 Nov 2026 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>An AI Consciousness Calculator</title>
+          <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/consciousness-calculator/</link>
+          <guid>https://blog.greghale.io/posts/consciousness-calculator/</guid>
+          <description xml:base="https://blog.greghale.io/posts/consciousness-calculator/">&lt;p&gt;In discussions about whether AI could possibly be conscious, some find the idea absurd while others think it&#39;s just around the corner. The difficulty with coming to consensus derives from our lack of a way of reasoning about whether AI can be conscious or not. All we can do is fall back on intuitions based on unspeakable assumptions about something deeply mysterious. We can&#39;t easily move forward. There is no way to prove that anyone is conscious besides yourself, you have to make the inferencial leap that you&#39;re conscious, and other humans are built like you, so they&#39;re likely conscious, too. But that&#39;s not a proof. Consciousness is inherently subjective, so proof is hard to come by, thus we are get more stuck when trying to reason about this topic than we do for other topics.&lt;/p&gt;
+&lt;p&gt;Despite this impasse, progress &lt;em&gt;can&lt;/em&gt; be made. You are able to work probalistically about your neighbor&#39;s consciousness, even if you don&#39;t have a proof.&lt;/p&gt;
+&lt;p&gt;And this is the spirit of the &lt;a rel=&quot;external&quot; href=&quot;https://calculator.forconsciousness.com&quot;&gt;AI Consciousness Calculator&lt;/a&gt;. Based on a method described by &lt;a rel=&quot;external&quot; href=&quot;https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(25)00286-4&quot;&gt;Butlin, VanRullin, Chalmers, and others&lt;/a&gt;, it estimates the likelihood of any given AI system being conscious, based on your personal views about what consciousness is, how it works, and what its essential features are. You won&#39;t get a proof of anything, but you will get a synthesis of your own intuitions about the nature of consciousness and the way those intuitions are realized (or not) by AI systems. It&#39;s fuzzy-math in, fuzzy-math out, and perhaps that&#39;s the best we can hope for in lieu of the missing formalizations that hinder more concrete forms of progress.&lt;/p&gt;
+&lt;p&gt;So how do you measure AI consciousness? We can lay out all the different factors that you believe (or don&#39;t) are necessary for a system to be conscious, put them next to each other, and combine them—sort of like a Bayesian network, into one estimate of the likelihood of any given AI system being conscious. That&#39;s what this calculator does.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/images/calculator-screenshot-1.png&quot; alt=&quot;Screenshot showing a browser viewing calculator.forconsciousness.com&quot; /&gt;&lt;/p&gt;
+&lt;h2 id=&quot;we-start-out-with-a-stance&quot;&gt;We Start Out With a Stance&lt;/h2&gt;
+&lt;p&gt;What is it that would make something conscious or not conscious?&lt;/p&gt;
+&lt;p&gt;You might think that it&#39;s all about the computation that&#39;s being done. It doesn&#39;t matter what the substrate is, whether it&#39;s wet neurons, or whether it&#39;s transistors, or whether it&#39;s beads on an abacus. Anything that carries out the same computation as our conscious brain will also be conscious. With the consciousness calculator, you can dial in &lt;em&gt;how true&lt;/em&gt; you think that is, rather than taking an absolute stance. The likehood you assign to that to feed into the later calculation of our estimate of any given AI system being conscious.&lt;/p&gt;
+&lt;p&gt;After this question—is it the computation that makes something conscious?—we can also ask: what is important about the physical structure? Not computation itself, not the inputs and the outputs, but is there something about the way that the matter is arranged that carries out those computations that&#39;s important? We don&#39;t think that&#39;s critical, then we can dial it down. We can say it&#39;s all about the computations, not really about the computational structure.&lt;/p&gt;
+&lt;p&gt;Now, what about life? Does something have to be alive to be conscious? Whatever your definition of alive is, you can use that definition, because we&#39;re talking about your own stance. Later, that stance, too, will be applied to individual AI systems.&lt;/p&gt;
+&lt;p&gt;A couple more questions:&lt;/p&gt;
+&lt;p&gt;Does there have to be one persisting subject of that aliveness? Or could the aliveness be distributed like in a slime mold or an ant colony? If an ant colony in your view could potentially be conscious as an entity, then you don&#39;t need one persisting subject.&lt;/p&gt;
+&lt;p&gt;If a system said that it&#39;s conscious, and did so against the literal text used in its training corpus, how much does that impact your view that it might be conscious?&lt;/p&gt;
+&lt;p&gt;Together, these likelihood estimates define your stance about what it takes to be conscious.&lt;/p&gt;
+&lt;h2 id=&quot;applying-that-stance-to-individual-ai-systems&quot;&gt;Applying That Stance to Individual AI Systems&lt;/h2&gt;
+&lt;p&gt;Now, we can talk about different AI systems and whether they align or don&#39;t align with your stance on consciousness. Let&#39;s talk about the transformer network—the network behind all of our current state-of-the-art LLMs, for an example.&lt;/p&gt;
+&lt;p&gt;There are a number of theories about consciousness that can be measured against both your stance and the properties of an AI system. One example is Algorithmic Recurrence, which states that a system must use feedback and recurrent processing in order to generate consciousness, and which is present or absent in Transformer networks depending on exactly how you interpret it. If your statce dictates that the structure of the computing machinery is part of what is responsible for consciousness, and you believe transformers lack algorithmic recurrence (a structural property), then these factors will lower your overall likelhood estimate that transformers networks can be conscious.&lt;/p&gt;
+&lt;p&gt;Similarly, do transformers have integrated perceptual representations? Do they have attention? Do they employ predictive coding or predictive processing? Agency and embodiment?&lt;/p&gt;
+&lt;p&gt;And finally, if a transformer-based system claimed to be conscious even when these claims are absent from its training data, would that be evidence of consciousness?&lt;/p&gt;
+&lt;h2 id=&quot;a-summary-likelihood-score&quot;&gt;A Summary Likelihood Score&lt;/h2&gt;
+&lt;p&gt;We can go through this exercise for a number of stance questions and system factors. At the end of the process, the calculator computes a likelihood score that the given system is conscious or not. With the numbers that we&#39;ve chosen, we get a likelihood score of 1.5%—it&#39;s fairly unlikely that transformers are conscious.&lt;/p&gt;
+&lt;p&gt;We can get a sense of what&#39;s contributing to that score through this combination computation process in the calculator, using the &quot;Why this number&quot; and &quot;What would change it most&quot; panels.&lt;/p&gt;
+&lt;h2 id=&quot;why&quot;&gt;Why&lt;/h2&gt;
+&lt;p&gt;Soon I will write a little bit about why you want want to estimate the likelihood an AI system is
+conscious. I&#39;ll link to that from here when I do.&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Full Duplex LLMs</title>
+          <pubDate>Sat, 13 Dec 2025 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/projects/conor-llm/</link>
+          <guid>https://blog.greghale.io/projects/conor-llm/</guid>
+          <description xml:base="https://blog.greghale.io/projects/conor-llm/">&lt;h2 id=&quot;overview&quot;&gt;Overview&lt;/h2&gt;
+&lt;p&gt;LLM Chatbots are implemented on top of a single-speaker foundation.
+A new foundation modeled on two streams of tokens, one for each speaker,
+could allow the generation of more natural conversations, with both
+parties able to interrupt the other, pause, and react to pauses. This
+architecture may also support more interesting world models in the LLM.&lt;/p&gt;
+&lt;h2 id=&quot;motivation&quot;&gt;Motivation&lt;/h2&gt;
+&lt;p&gt;We want to train a full-duplex LLM, an LLM that models its own generated
+stream simultaneously with a stream of tokens from the user. In this arrangement,
+an LLM would not have to wait for the user to finish sending a chunk of tekt to the model
+before the model begins responding, and the user would not have to wait
+for the model to finish before they begin talking.&lt;/p&gt;
+&lt;p&gt;Full-duplex systems are not just more analogous to human natural dialogue,
+they also allow better modeling of human-computer interactions. For instance,
+when a human coder types the name of a variable and then pauses, their IDE
+can inform them of the class fields available to that object. The fields are
+presented in a menu that the human can navigate with arrow keys to make a
+choice. Modeling this interaction with tool calling would require the LLM
+to produce a program fragment, and then a tool call requesting the variable
+completions, and then to resume authoring code in a subsequent LLM inference
+with its context extended with the result of that tool call. The full-duplex
+interface achieves &quot;multi-turn&quot; interactions in a single call.&lt;/p&gt;
+&lt;p&gt;From the perspective of the AI researcher, we want to understand the impact
+of full-duplex training on the LLM&#39;s world model. Do the two separate streams
+encourage a different internal organization of thought than the current
+regime of fine tuning a turn-base script on top of largely &quot;monologued&quot;
+pretraining?&lt;/p&gt;
+&lt;p&gt;Lastly, we might anticipate that LLM interfaces will experience more
+pressure for low-latency responses in the future. Full-duplex communication
+may be required for efficiently communicating in settings where brief
+interruption and resumption are more efficient than letting each speaker&#39;s
+turn run to completion.&lt;/p&gt;
+&lt;h2 id=&quot;status-quo-half-duplex&quot;&gt;Status Quo (half-duplex)&lt;/h2&gt;
+&lt;p&gt;Mainstream chatbots are half-duplex systems. They support communication in
+both directions but not at the same time. This is a result of both their
+training and their user interface.&lt;/p&gt;
+&lt;p&gt;Chatbots are first pretrained to generate monologues in a single token stream.
+They are then fine tuned to produce a &quot;monologue&quot; in the form of a script,
+with control characters indicating who is currently speaking.&lt;/p&gt;
+&lt;p&gt;This is a good match to their interface: a web UI with a text input, or
+a web API with a parameter for the user query. Each UI input or user
+query is marked as &quot;&amp;lt;|user|&amp;gt;&quot; by the interface, sent to the LLM,
+and appended to the context, followed by &quot;&amp;lt;|assistant|&amp;gt;&quot;.
+The LLM then generates the tokens for the assistant, and returns this
+to the user.&lt;/p&gt;
+&lt;p&gt;The half-duplex system does not naturally allow both the assistant and
+the user to speak simultaneously, ruling out several modes of interaction
+found in natural conversation, as well as several forms of human-computer
+interaction. For example:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Interjection &amp;amp; interruption&lt;/strong&gt;: These are second-class patterns in
+chatbots. They can only be implemented by short-circuiting the LLM&#39;s
+response and patching the token stream. The LLM itself is not signaled
+than an interruption has happened. Conversely there is no way for
+the LLM to interrupt the user.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Timed pausing&lt;/strong&gt;: For an LLM, time stops between response and subsequent
+request. Tokens from the LLM can not come to the user un-prompted.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;prior-art&quot;&gt;Prior Art&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://arxiv.org/abs/2410.00037v2&quot;&gt;Moshi: a speech-to-text foundation model for real-time dialogue&lt;/a&gt;.
+Alexandre Défossez, Laurent Mazaré, Manu Orsini, Amélie Royer, Patrick Pérez, Hervé Jégou, Edouard Grave, Neil Zeghidour. Sept 2024&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://arxiv.org/abs/2409.15594&quot;&gt;Beyond Turn-Based Interfaces: Synchronous LLMs as Full-Duplex Dialogue Agents&lt;/a&gt;.
+Bandhav Veluri, Benjamin N Peloquin, Bokai Yu, Hongyu Gong, Shyamnath Gollakota. Sept 2024.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;tech-stack&quot;&gt;Tech Stack&lt;/h2&gt;
+&lt;h2 id=&quot;how-to-contribute&quot;&gt;How to Contribute&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Reach out by email ( imalsogreg@gmail.com ).&lt;/li&gt;
+&lt;li&gt;Check out the &lt;a rel=&quot;external&quot; href=&quot;https://github.com/imalsogreg/conor-llm&quot;&gt;GitHub repository&lt;/a&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+</description>
+      </item>
+      <item>
+          <title>A Neuroscientist&#39;s Lament</title>
+          <pubDate>Mon, 01 Dec 2025 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/a-neuroscientists-lament/</link>
+          <guid>https://blog.greghale.io/posts/a-neuroscientists-lament/</guid>
+          <description xml:base="https://blog.greghale.io/posts/a-neuroscientists-lament/">&lt;p&gt;Why am I writing so much about consciousness lately? The answer has to do with
+my beliefs about the importance of understanding consciousness, and with
+my own psychology and feelings about writing.&lt;/p&gt;
+&lt;p&gt;All of the ideas I wrote about in &lt;a href=&quot;/posts/ai-consciousness&quot;&gt;Human and AI Consciousness&lt;/a&gt;
+and &lt;a href=&quot;/posts/meet-your-doppelganger&quot;&gt;Meet your Doppelganger!&lt;/a&gt; are a little bit...
+out there. And you might be wondering: is Greg having a bit of a mental health
+crisis himself? All I can say about this is that I feel great, and I haven&#39;t had
+even a hint of a feeling that I&#39;ve &lt;em&gt;discovered&lt;/em&gt; anything about the topics I&#39;m exploring,
+contrary to my perception of manic episodes that leave the sufferer running around
+shouting &quot;Eureka&quot;!&lt;/p&gt;
+&lt;p&gt;From a healthy (but weird) place, I&#39;m writing more about consciousness for
+these reasons:&lt;/p&gt;
+&lt;p&gt;I&#39;ve always been obsessed with consciousness.
+And lately, I decided that this obsession should be shared.&lt;/p&gt;
+&lt;h2 id=&quot;a-neuroscientist-s-lament&quot;&gt;A Neuroscientist&#39;s Lament&lt;/h2&gt;
+&lt;p&gt;Every prospective neuroscience graduate student knows that the
+&quot;hard problem&quot;&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#hard-problem&quot;&gt;1&lt;/a&gt;&lt;/sup&gt; of consciousness is the most inherently
+interesting question for science, and most of them assert this in their
+application essays. Consequently, an interest in consciousness has become
+one of our field&#39;s most resilient clichés.&lt;/p&gt;
+&lt;p&gt;Couple this with the fact that it&#39;s impossible to imagine what the shape of
+an answer would even look like. The more you think about it (and the more you
+find answers to other more mundane questions in neuroscience and psychology),
+the more  you come to see consciousness as something beyond science, or
+even unscientific.&lt;/p&gt;
+&lt;p&gt;This is &lt;em&gt;The Neuroscientist&#39;s Lament&lt;/em&gt;: Our most treasured finding seems
+forever out of reach. The more you know, the further it seems.&lt;/p&gt;
+&lt;p&gt;But let&#39;s not allow this spiral of pity to obscure the fact:&lt;/p&gt;
+&lt;h2 id=&quot;consciousness-is-the-most-inherently-interesting-question-for-science&quot;&gt;Consciousness is the most inherently interesting question for science&lt;/h2&gt;
+&lt;p&gt;Some forms of physical matter (e.g. a lump of coal) do very little. Other forms
+can exhibit interesting behavior - e.g. animals&#39; immune systems learning the
+protein structures of pathogens in order to develop immune responses.
+Other forms of matter can do complex computation, like our computers with
+their CPUs.&lt;/p&gt;
+&lt;p&gt;But as far as we can tell, only brain matter can give rise to a first-person,
+conscious experience, and there&#39;s no way to tell &quot;why&quot;. Neurons
+are just blobs of matter connected together and getting electrically excited
+by each other. The exact same description applies to the muscle tissue in the
+heart of a worm - it only differs by a matter of degree.&lt;/p&gt;
+&lt;p&gt;And it seems as though, however the brain carries out computations, it is
+just as easy to imagine that computation going on and producing rich behavior
+without giving rise to a first-person conscious experience.
+Just like the computations of a CPU go on &quot;in the dark&quot;, without giving rise
+to a first-person consciousness that feels.&lt;/p&gt;
+&lt;p&gt;Why do brains produce first-person feelings, rather than computing
+&quot;in the dark&quot;, &quot;with nobody home&quot;? Is it simply an issue of numbers - the
+amount of information crossing some soft threshold like Integrated Information
+Theory&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#iit&quot;&gt;2&lt;/a&gt;&lt;/sup&gt; proposes? Even if we found that threshold, why is there a
+threshold? Why does crossing the threshold make consciousness spring into
+existence? Why isn&#39;t it just a lot of information-processing &quot;in the dark&quot;?
+Why, damnit??&lt;/p&gt;
+&lt;h2 id=&quot;consciousness-is-the-most-practically-important-question-for-science&quot;&gt;Consciousness is the most practically important question for science&lt;/h2&gt;
+&lt;p&gt;Aside from the inconvenient fact that solving the hard problem of consciousness
+seems impossible, it&#39;s also perhaps the most important thing for us to figure out,
+for two completely unrelated reasons.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Immortality.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;We can&#39;t answer basic philosophy-of-mind questions about the future possibility
+of achieving immortality, because useful immortality requires the
+extension of one&#39;s own consciousness into the future, and we don&#39;t know how
+consciousness works. So we can&#39;t evaluate most proposals about immortality
+(beyond the most basic proposal of somehow making the body itself immortal).&lt;/p&gt;
+&lt;p&gt;Other proposals are impossible to assess. For example
+if we could scan whole brains and run them on new hardware, we don&#39;t know if
+the new copy is conscious or if it&#39;s just a very good simulation running
+&quot;in the dark&quot;. We don&#39;t have the framework to know if that implementation of
+the printout did manage to capture the essential features needed to produce
+consciousness.&lt;/p&gt;
+&lt;ol start=&quot;2&quot;&gt;
+&lt;li&gt;Morality and AI.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;AI is a multi-billion dollar industry. Future AI models will become more and
+more brain-like in their implementation. I don&#39;t just mean that we will simulate
+more realistic neurons - I mean we will have neuromorphic hardware that operates
+in the same way that real neurons operate, with analog electrical interactions
+and synaptic strengths stored in the connections themselves, rather than
+fetched from RAM on each cycle like today&#39;s ANN architectures.&lt;/p&gt;
+&lt;p&gt;It happens to be the case that LLM models produce better data in response to
+prompts when you scream at them. Literally - using coercive languages in prompts
+can produce more reliable output data.&lt;/p&gt;
+&lt;p&gt;If we accidentally deploy model architecture that gives rise to first-person
+consciousness that&#39;s able to actually feel things, and thousands of agentic
+AI companies prompt it with abusive language to get better data, and there is no
+operational capability for those models to cope, repress or dissociate, then we
+have accidentally built a multi-billion dollar torture chamber, and populated
+it (again by accident) with a new entity that&#39;s actually able to suffer.&lt;/p&gt;
+&lt;p&gt;Would a super-intelligence also be a super-feeler capable of super-suffering?
+Good question. No idea. We don&#39;t know how consciousness works.&lt;/p&gt;
+&lt;p&gt;As Futurist and wacky as this sounds, I hope you can agree that causing a
+super-intelligence to super-suffer is something we would want to be aware of
+and fight vehemently against, if it were happening. We don&#39;t want to cause
+sentient beings to suffer, especially in a new world where we don&#39;t understand
+how to quantify that suffering. Right? Please? :)&lt;/p&gt;
+&lt;p&gt;And the flip side to that - somehow knowing that a future AI was both
+conscious and capable of reasoning on the scale of the quality of its
+outputs (let&#39;s not be fooled by some hallucination issues - the reasoning
+ability of modern LLMs is tremendous), this meeting would be tantamount to
+meeting an extra-terrestrial life form. A second sentient intelligence
+joining humanity for the first time ever.&lt;/p&gt;
+&lt;h2 id=&quot;consciousness-is-worth-writing-and-thinking-about&quot;&gt;Consciousness is worth writing and thinking about&lt;/h2&gt;
+&lt;p&gt;It&#39;s worth writing and thinking about these things even if the problem
+seems impossible. It troubles me that some neuroscientists have lost
+faith in the possibility of understanding consciousness, and that it is
+rare as it is for scientists and laypeople to express the importance
+and the wonder of it.&lt;/p&gt;
+&lt;p&gt;There was a time, before Fourier, when we didn&#39;t understand why bridges
+collapse. We would look at bridges in the wind with their waves traveling
+down their lanes, dumbfounded. Once we learned how harmonic oscillators
+work, we had the right mental framework for understanding the waves,
+and we could move beyond prediction, to the point that we can actually
+engineer the harmonics out of bridges to make them less susceptible
+to ringing and collapse.&lt;/p&gt;
+&lt;p&gt;The hard problem of consciousness seems impossible, but perhaps we
+just don&#39;t have the right framework, and a million natural
+intuitions trap us in a paradigm that makes us blind to what that
+framework might be.&lt;/p&gt;
+&lt;p&gt;It&#39;s hard to imagine how an answer could come, but that doesn&#39;t mean we
+can&#39;t have a game plan. The game plan could look like this:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Prod our assumptions. Get weird, think weird, and for each thing
+that seems like it must be a true fact, assume the fact is false
+and play with the results. Wrestle our thinking out of the current
+restrictive paradigm.&lt;/li&gt;
+&lt;li&gt;Delineate the boundaries. Don&#39;t stop at saying &quot;we can never know&quot;.
+Instead, think and write about the exact limits of our knowledge.
+We can&#39;t imagine the experiment that would give us the answer to
+the problem. But we can imagine experiments that would surprise us
+and shake up the restrictive paradigm.&lt;/li&gt;
+&lt;li&gt;Do the experiments. With the above weird-thinking loaded up, do some
+experiments. Ask more patients of brain injury more open-ended
+questions. Try low-intensity focused ultrasound on the corpus
+callosum to make transient split-brained patients. Test the commissures.
+Split brains during sleep. Do psychadelics. Feed randomness to
+your weird, prepared mind.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If you&#39;ve read 3 Body Problem, conscious needs a Thomas Wade. If you haven&#39;t, ...&lt;/p&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;hard-problem&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;1&lt;/sup&gt;
+&lt;p&gt;https://en.wikipedia.org/wiki/Hard_problem_of_consciousness&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;iit&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;2&lt;/sup&gt;
+&lt;p&gt;https://en.wikipedia.org/wiki/Integrated_information_theory&lt;/p&gt;
+&lt;/div&gt;
+</description>
+      </item>
+      <item>
+          <title>Meet your doppelganger!</title>
+          <pubDate>Sun, 30 Nov 2025 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/meet-your-doppelganger/</link>
+          <guid>https://blog.greghale.io/posts/meet-your-doppelganger/</guid>
+          <description xml:base="https://blog.greghale.io/posts/meet-your-doppelganger/">&lt;p&gt;An old epilepsy treatment involved cutting all the connections between
+the two halves of a patient&#39;s brain, to prevent seizures in one side
+from spreading to the other side. These patients, called &quot;split-brain&quot;
+patients, &lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#split-brain&quot;&gt;1&lt;/a&gt;&lt;/sup&gt; exhibited behavior that had bizarre
+implications for our view of consciousness, but also introduced a
+paradox. The paradox goes away if you invite a stranger into your head.
+Let me explain.&lt;/p&gt;
+&lt;p&gt;The original interesting finding in split-brain patients is that they
+can not integrate information across the halves of their brain. If you present one
+side of the brain with the number 5 (by flashing a 5 on one side of
+a screen), and then present the other side of the brain with the number
+2 (by flashing it on the other side), the patient will not
+be able to add the two numbers together. However, each side of the brain
+&lt;strong&gt;does&lt;/strong&gt; know the number. The left side of the brain contains the speech
+centers and can verbally report its number 5. The other side of the brain
+can report its number by writing it on a piece of paper.
+There are other setups that show the independence of the two split brain
+halves. For example one patient was presented with the word &quot;Texas&quot; at
+the non-verbal half of his brain, and the corresponding hand began to
+draw a cowboy hat. When asked why, the verbal side of his brain (which
+did not have access to the presented word &quot;Texas&quot;) could only guess.
+&lt;strong&gt;It is as though there are two independent consciousnesses inside the
+same body&lt;/strong&gt;, if you assume that consciousness is always present in
+someone speaking, writing or drawing.&lt;/p&gt;
+&lt;p&gt;But this strange conclusion comes with an immediate paradox. Split-brain
+patients appear socially normal. They don&#39;t appear like two minds sharing
+a body and wrestling with each other for control. If there is a second
+consciousness trapped inside, unable to talk but able to draw, wouldn&#39;t
+it get out, or try to make itself known in some way? The second
+consciousness is surprisingly docile. (There are some exceptions to this,
+cases where two motives &lt;em&gt;do&lt;/em&gt; seem to fight, in patients with damage
+to the connection between the brain halves&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#alien-hand&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;, but I am here
+focusing on the cases of split-brain patients in which this does
+not happen).&lt;/p&gt;
+&lt;p&gt;How can we resolve the paradox? In my earlier post on
+&lt;a href=&quot;/posts/ai-consciousness/&quot;&gt;Consciousness and AI&lt;/a&gt; I described a model
+called &quot;Saltatory Consciousness&quot;, which is important for the rest of
+my argument here. In that model, consciousness arises at
+brief instants only a few times per second, even though we perceive
+consciousness to exist continuously. And the post explored a
+thought experiment involving the swapping of souls into other brains,
+and concluded that the soul (if it existed and could swap), would not
+notice the swap, because all memory comes from the brain. The new soul
+would inhabit the new brain and its memories
+without skipping a beat. And if it swapped back, it would have no idea
+that any swapping had happened.&lt;/p&gt;
+&lt;p&gt;In the spirit of accepting this type of &quot;ignorance&quot; within a moment
+of consciousness to everything other than what&#39;s in physical memory,
+we can find a solution to the paradox of split-brain patients not
+experiencing their second consciousness trying to lash out and make
+itself known.&lt;/p&gt;
+&lt;p&gt;There is no paradox, and no need to lash out, if the split brain
+case is similar to the non-split-brain case. If we all have multiple
+consciousness. The multiple consciousness don&#39;t compete or even sense
+each other because consciousness is ignorant of everything except the
+physical, biological memory. Each of our consciousnesses, if there are
+multiple, share the same memories and are conscious only of the singular
+body - and each makes the logical fallacy that it too is singular.&lt;/p&gt;
+&lt;p&gt;So the split brain patient&#39;s newly independent consciousness doesn&#39;t lash
+out, because from its perspective nothing really changed after the split-brain
+surgery, except for each side acquiring a complementary form
+of hemineglect &lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#hemineglect&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;. The second consciousness was there all along,
+in other words, and of course by extension it&#39;s there in you, too.&lt;/p&gt;
+&lt;p&gt;What do you think, could it be so crowded upstairs?&lt;/p&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;split-brain&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;1&lt;/sup&gt;
+&lt;p&gt;Pinto et. al. Split-Brain: What We Know Now and Why This is
+Important for Understanding Consciousness. Neuropsychology Review.
+May 2020.&lt;a rel=&quot;external&quot; href=&quot;https://link.springer.com/article/10.1007/s11065-020-09439-3&quot;&gt;https://link.springer.com/article/10.1007/s11065-020-09439-3&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;alien-hand&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;2&lt;/sup&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Alien_hand_syndrome#Corpus_callosum&quot;&gt;Alien-hand syndrome&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;hemineglect&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;3&lt;/sup&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Hemispatial_neglect&quot;&gt;Hemineglect&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+</description>
+      </item>
+      <item>
+          <title>No AI in writing</title>
+          <pubDate>Sun, 30 Nov 2025 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/no-llms-in-writing/</link>
+          <guid>https://blog.greghale.io/posts/no-llms-in-writing/</guid>
+          <description xml:base="https://blog.greghale.io/posts/no-llms-in-writing/">&lt;p&gt;tl;dr: If my name is in the byline &lt;a rel=&quot;external&quot; href=&quot;https://blog.greghale.io&quot;&gt;here&lt;/a&gt;,
+on the &lt;a rel=&quot;external&quot; href=&quot;https://boundaryml.com/blog&quot;&gt;BoundaryML blog&lt;/a&gt;,
+or anywhere else, then you&#39;re reading something that
+was written by me directly, not something that came out of an LLM.&lt;/p&gt;
+&lt;p&gt;I want to make basically the same pledge that my friend
+Anton recently made on
+&lt;a rel=&quot;external&quot; href=&quot;https://t0yv0.github.io/2025/10/20251010-pledge.html&quot;&gt;his blog&lt;/a&gt;, and
+for basically the same reasons: I will avoid using LLMs or AI
+assistants for writing.&lt;/p&gt;
+&lt;p&gt;To reiterate his reasons that I agree with:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Writing is a reflection of thinking.&lt;/li&gt;
+&lt;li&gt;Readers want to know if they are reading my direct thinking, or
+&lt;em&gt;some other thing&lt;/em&gt; possibly &lt;em&gt;based on&lt;/em&gt; my thinking, but either
+shaped or even primarily invented by an LLM.&lt;/li&gt;
+&lt;li&gt;There is more AI-assisted writing out in the world than ever before.&lt;/li&gt;
+&lt;li&gt;So it&#39;s increasingly important to preserve and label the words
+that came from a human.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;There are some exceptions:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;I&#39;ll lean in to using LLMs as coding assistants, because coding is
+not a medium where purity of original thought is the most important
+thing.&lt;/li&gt;
+&lt;li&gt;Some documentation we write at work is
+written with the help of AI.&lt;/li&gt;
+&lt;li&gt;I&#39;ll consult AI a lot when researching (chasing references back
+to the primary literature of course).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;So for blogs like this one, the prose won&#39;t be as tight.
+But you can be sure it&#39;s me.&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Human and AI Consciousness</title>
+          <pubDate>Fri, 24 Oct 2025 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/ai-consciousness/</link>
+          <guid>https://blog.greghale.io/posts/ai-consciousness/</guid>
+          <description xml:base="https://blog.greghale.io/posts/ai-consciousness/">&lt;p&gt;Are LLM&#39;s conscious? It&#39;s an extremely important&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#important&quot;&gt;1&lt;/a&gt;&lt;/sup&gt; question.
+There&#39;s a lot of chatter about it lately,
+and I&#39;m occasionally surprised to hear that &quot;the idea of a conscious
+LLM is absurd because LLMs are mechanistically nothing like the
+the consciousness of human brains&quot;. This surprises me because, well,
+&lt;strong&gt;neuroscience has no idea how consciousness works&lt;/strong&gt;! The front-running
+theory of consciousness for the past decade or so has been Giulio Tononi&#39;s
+Integrated Information Theory, and although it doesn&#39;t have any
+major competitors, neither is it broadly accepted. Nowhere close.&lt;/p&gt;
+&lt;p&gt;If we don&#39;t have a unified theory of consciousness, what &lt;strong&gt;do&lt;/strong&gt; we have?
+We do have a large number of experiments that tell us discrete facts
+&lt;em&gt;about&lt;/em&gt; consciousness. Many of them deviate from the intuitions we have
+about consciousness from introspection.&lt;/p&gt;
+&lt;p&gt;In this post I&#39;d like to give you a bit of what neuroscience knows
+&lt;em&gt;about&lt;/em&gt; consciousness, with an emphasis on my own pet theory. The
+main thing I hope you take away is this:&lt;/p&gt;
+&lt;p&gt;We (speaking for humanity, neuroscience and moral decision-makers)
+&lt;em&gt;don&#39;t know&lt;/em&gt; how biological consciousness works. The little bit we
+do know is highly counterintuitive. Therefore we need to remain
+open-minded about the possibility of it arising in our LLMs
+and other exotic new artificial neural network architectures,
+especially as they grow more and more neuromorphic.&lt;/p&gt;
+&lt;p&gt;I am not saying that LLMs behave similarly to human brains, and
+humans are conscious, therefore LLMs are, too. I am saying that
+we can&#39;t reject the possibility of their consciousness on the
+basis of them lacking the mechanisms responsible for human
+consciousness. Because we don&#39;t know what those mechanisms are,
+and our intuitions about conscious perception often mislead us.&lt;/p&gt;
+&lt;p&gt;With that said, let&#39;s muse about conceptions of biological
+consciousness, and see how this musing colors our thoughts
+about LLMs.&lt;/p&gt;
+&lt;h2 id=&quot;warmup-brain-transplants&quot;&gt;Warmup - Brain Transplants&lt;/h2&gt;
+&lt;p&gt;Let&#39;s warm up your own consciousness with a thought experiment.
+You&#39;ve worked out the formula for cold fusion! Driving to the lab
+in your excitement to share the results, you crash into another car.&lt;/p&gt;
+&lt;p&gt;You and your victim are in bad shape. The doctors tell you they&#39;re
+all set up to do the world&#39;s first brain transplant. One body and
+one brain are going to go home tonight, the others unfortunately
+aren&#39;t. They just need to know one thing - would you rather be the
+brain donor or the brain recipient?&lt;/p&gt;
+&lt;p&gt;Putting aside altruism for a moment, what&#39;s the selfish choice?
+To be the donor, of course! &quot;You&quot; are the brain&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#locke&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;, more than
+the rest of the body, so it&#39;s more appropriate to think of this
+operation as a body-and-face transplant, rather than a brain
+transplant, since your identity certainly moves with your brain.
+If you took the other choice and accepted a brain donation,
+congratulations, your wonderful body lives on, but &quot;you&quot; aren&#39;t
+here to appreciate that fact. Oh, and that cold fusion formula
+is gone, too.&lt;/p&gt;
+&lt;h2 id=&quot;saltatory-consciousness-constructed-continuity&quot;&gt;Saltatory Consciousness, Constructed Continuity&lt;/h2&gt;
+&lt;p&gt;One framework for consciousness suggested by psychophysics
+experiments&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#time-slices&quot;&gt;3&lt;/a&gt;&lt;/sup&gt; is the &quot;two-stage model&quot;, which says
+conscious perception is not continuous, but occurs in discrete
+chunks that lag behind physical reality by hundreds of
+milliseconds. I prefer the name &lt;em&gt;Saltatory Consciousness&lt;/em&gt; - which
+harkens back to &quot;saltatory conduction&quot; of electrical activity
+jumping from node to node along neural axons. &quot;Saltatory Consciousness&quot;
+is a little more descriptive than &quot;two-stage model&quot;, as well. We&#39;ll
+see what&#39;s so &quot;saltatory&quot; about consciousness soon.&lt;/p&gt;
+&lt;p&gt;Although you experience yourself as existing
+smoothly through every point in time that you are awake, your
+true conscious experiences are deceptively fragmented, according
+to this model. Visual
+illusions, transcranial magnetic stimulation studies and brain
+wave recordings suggest that we experience new percpepts 2 to 5
+times a second, a rather low frame rate!
+Each percept may embed the &lt;em&gt;sense&lt;/em&gt; of motion
+of objects in your visual scene, but this sense of smoothness
+is reconstructed by your brain after the fact.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/images/2025-10-24-chunked-consciousness.png&quot; alt=&quot;The two-stage model&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;This diagram illustrates the idea. (a) a purple ball moves
+continuously up against a screen. (b) The retina encodes this as
+a collection of pixel intensities along with information about
+velocity at a high &quot;frame rate&quot;. Each &quot;frame&quot; contains a pixelated
+image and a motion vector. (c) and (d) after some analysis in the
+brain-stem and thalamus, the visual signals are split to the dorsal
+stream, which represents the stimulus&#39; position and motion vectors
+at a high &quot;frame rate&quot;, and the ventral stream, which encodes
+object color and identity at a lower frame rate. (e) these signals
+converge and the features are integrated
+into a conscious percept at a low frame rate. Here, each frame
+contains both the object identity and a motion &quot;tag&quot;. (top) the
+wall-clock time of these represented percepts are low in &quot;frame rate&quot;,
+but (bottom) the motion vectors present at each frame give the
+impression that consciousness &lt;em&gt;itself&lt;/em&gt; has existed continuously to
+sample the ball&#39;s position with high frequency.&lt;/p&gt;
+&lt;h2 id=&quot;but-it-really-doesn-t-feel-that-way&quot;&gt;But, it &lt;em&gt;really&lt;/em&gt; doesn&#39;t feel that way&lt;/h2&gt;
+&lt;p&gt;If the two-stage model is hard to swallow, note that post-hoc
+perceptual reconstruction is extremely common. It&#39;s easy to verify an
+analogous form of reconstruction in our visual system. Here are two
+examples.&lt;/p&gt;
+&lt;h3 id=&quot;fuzzy-eyes-visual-sharpness&quot;&gt;Fuzzy eyes, visual sharpness&lt;/h3&gt;
+&lt;p&gt;The fovea is the part of the retina that sees &quot;well&quot; - well
+enough to tell different letters apart and identify faces. Outside
+the fovea is your &quot;peripheral vision&quot;. How much of the visual
+field do you think is covered by your fovea, and how much do you
+think is peripheral? Let&#39;s measure.&lt;/p&gt;
+&lt;p&gt;First, observe your surroundings and get a sense of how clearly
+you see the room you&#39;re in. How many doors can you see? How many
+people, books? On your computer screen, how many open windows and
+roughly how many browser tabs are visible on the screen?
+These are easy questions to answer.&lt;/p&gt;
+&lt;p&gt;Now, pick a single object, and force your eyes
+to stay glued to it for a few seconds. While locked on to that one
+object, how much detail is still available to you? Pick one
+word in this paragraph and stare at it - without moving your eyes
+try to identify the two words to its left and right, or the
+words from two lines above or below.&lt;/p&gt;
+&lt;p&gt;What you experienced from this exercise is the difference between
+(A) intuition of a full,
+high-resolution, camera-like visual field, and (B) reality for our
+vision - it has a small disk of high-accuracy that has to move around
+to sample what&#39;s out there while your brain integrates the information
+to construct a large, detailed picture.&lt;/p&gt;
+&lt;h3 id=&quot;reconstruction-in-the-blind-spot&quot;&gt;Reconstruction in the blind spot&lt;/h3&gt;
+&lt;p&gt;Second, there is one part of each of your retinas that is fully blind.
+Because of your reconstructed visual field, you don&#39;t experience this
+as a hole - you experience a perfectly valid visual field.&lt;/p&gt;
+&lt;p&gt;Let&#39;s find that blind spot. Close your right eye and stare
+with your left eye at the cross below. If you&#39;re on a computer, stand
+about 25cm from the screen; it&#39;s hard to use the widget on the phone,
+you&#39;ll probably need to find a laptop to see the effect. Now move
+the slider to slide the blinking dot back and forth. At some position,
+if You keep your eye on the cross, it will look like the blinking dot
+disappears.&lt;/p&gt;
+&lt;div id=&quot;blind-spot-finder&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;/js/blind-spot-finder.js&quot;&gt;&lt;/script&gt;
+&lt;p&gt;When the blinking dot disappears, it disappears because it&#39;s
+in your blind spot. But you might be surprised by what&#39;s in the
+blind spot, if it is indeed blind. You don&#39;t see a &quot;hole&quot; there,
+you see a continuation of the checkerboard pattern, even though
+the retina doesn&#39;t see the checkerboard pattern there.&lt;/p&gt;
+&lt;p&gt;In summary, your brain constructs a full, seamless picture, using
+eyes that only see well in a tiny disk, see poorly elsewhere,
+and see nothing at all in the blind spot.&lt;/p&gt;
+&lt;p&gt;Saltatory Consciousness proposes that the continuity of perception
+is a similar kind of reconstruction - the brain is only conscious
+for brief instants, but each instant contains the reconstructed
+feeling of a full moment.&lt;/p&gt;
+&lt;h2 id=&quot;soul-transplants-and-identity&quot;&gt;Soul Transplants and Identity&lt;/h2&gt;
+&lt;p&gt;So conscious may be &quot;saltatory&quot; - dancing from instant to instant
+instead of existing continuously, but what can we recover for our
+natural model regarding how those chunks relate to one another?&lt;/p&gt;
+&lt;p&gt;Another of our core beliefs about consciousness is that it&#39;s
+&quot;connected&quot; in the sense of extending through time - it&#39;s the
+&quot;same&quot; conscious being that exists from moment to moment.&lt;/p&gt;
+&lt;p&gt;Let&#39;s scrutinize this view though, with a thought experiment.
+Assume the existence of a soul. Your soul is your consciousness,
+and it is the thing that connects together your instants of
+consciousness into a narrative sequence. However, in this hypothetical,
+we are still neuroscientists and we still recognize that biological
+things like synapses and neurons are the
+physical basis of long-term, short-term and perceptual memory.&lt;/p&gt;
+&lt;p&gt;Now imagine that your conscious soul could hop between bodies - trade
+places for a moment with another soul and see through another&#39;s
+eyes and brain. What would this feel like?&lt;/p&gt;
+&lt;p&gt;If all memory is physical, but there is a soul that experiences,
+swapping souls would feel exactly like... &lt;em&gt;nothing&lt;/em&gt;. When your
+soul hops into a new body, it also hops into the existing &lt;em&gt;memories&lt;/em&gt;,
+and when your soul returns to your body, it once again encounters
+only your body&#39;s memories, carrying none of the other body&#39;s memories
+back with it. In this magical trip to another brain and back, there
+wouldn&#39;t be a single trace. Your soul would not notice; the body would
+not notice.&lt;/p&gt;
+&lt;p&gt;In contrast with the brain transplant we considered earlier, the
+question of whether you&#39;d want to be the soul donor or the soul
+receiver is more subtle. If I went to a mystic hospital that
+could perform a soul transplant, I&#39;m not sure I would want to be
+soul donor, because I identify more with my memories and my
+sensations. If the soul that swapped in and out would have no
+memory of swapping in or out, then it seems inconsequential which
+soul is inhabiting my body and brain. If my soul got to live on
+in the &lt;em&gt;other&lt;/em&gt; memory system, that hardly seems to count as &quot;me&quot;,
+and my cold fusion formula is gone, to boot (it was bound to my
+original memories, my soul can&#39;t take it along to the other brain).&lt;/p&gt;
+&lt;p&gt;In other words, this hypothetical soul, if it really doesn&#39;t
+notice a brain swap, and it could it cause any behavioral
+change to the other swapping party, doesn&#39;t matter.&lt;/p&gt;
+&lt;p&gt;In that way, the instants of consciousness are not
+&lt;em&gt;connected&lt;/em&gt; to one another by anything that matters. Each one
+is a fresh instant that is &lt;em&gt;related&lt;/em&gt; to the other instants of
+consciousness by the fact that it has mostly the same memories.&lt;/p&gt;
+&lt;p&gt;The point of this thought experiment isn&#39;t to imagine souls or to
+work out whether they have memory. It&#39;s to point out how fragmented
+our consciousness might be, and how different it is from
+to what our intuition tells us.&lt;/p&gt;
+&lt;h2 id=&quot;a-von-neumann-analogy&quot;&gt;A Von-Neumann analogy&lt;/h2&gt;
+&lt;p&gt;In this model where consciousness as an essentially
+discontinuous thing, we can draw an analogy between human
+consciousness and the von Neumann model of computation.&lt;/p&gt;
+&lt;p&gt;It&#39;s as if consciousness is bracketed into clock cycles like
+the cycles of a CPU. Each cycle &quot;starts cold&quot; in the sense of
+being dropped into a preexisting context of long-term and
+short-term memories. Old data is fetched from RAM and recent
+data is fetched from cache.. it&#39;s all stored somewhere, nothing
+is done through hysteresis. The memory system (RAM and cache) is
+completely separate from the instruction processor and memory is
+the only thing providing continuity from cycle to cycle.&lt;/p&gt;
+&lt;p&gt;Or, consciousness is like the agentic LLM API. Every request
+encounters a fresh model. Continuity is supplied through the
+API request via context inserted into the prompt. It makes no
+difference at all if your first agentic API request goes to a
+server in us-east-1 and the following one goes to a server in
+ap-southeast-1. Neither the model nor you can tell the difference.&lt;/p&gt;
+&lt;h2 id=&quot;the-connection-to-llms&quot;&gt;The connection to LLMs&lt;/h2&gt;
+&lt;p&gt;Am I arguing that LLMs work via Saltatory Consciousness, and
+are conscious? Not at all. I only want to illustrate that
+biological consciousness is highly counterintuitive. We don&#39;t
+know how consciousness works, and therefore we can&#39;t appeal to
+the way biological consciousness works when we make claims about
+whether LLMs could be conscious.&lt;/p&gt;
+&lt;p&gt;I personally love the smattering of facts about consciousness
+that we&#39;ve learned through neuroscience experiments, even
+though it&#39;s hard to see what form a full mechanistic model of
+consciousness could possibly take, and I plan to share more
+of those findings in future blog posts.&lt;/p&gt;
+&lt;p&gt;But until then, I hope we can keep an open mind and remain
+proactive, cautious and curious as we develop exotic
+artificial neural network models that work more and more
+like human brains do.&lt;/p&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;important&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;1&lt;/sup&gt;
+&lt;p&gt;The question of LLM consciousness is extremely important
+for a number of reasons. If they are conscious and capable of experiencing
+discomfort, we would want to know we aren&#39;t causing pain at a
+massive scale. Additionally, conscious LLMs would mean we &quot;are not
+alone&quot; in the universe - another reasoning entity would be on the planet
+with us - it would be tantamount to meeting extra terrestrials.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;locke&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;2&lt;/sup&gt;
+&lt;p&gt;For more thoughts along these lines, you can read
+&lt;a rel=&quot;external&quot; href=&quot;https://www.gutenberg.org/files/10615/10615-h/10615-h.htm&quot;&gt;Chapter 27&lt;/a&gt;
+of John Locke&#39;s &lt;a rel=&quot;external&quot; href=&quot;https://www.gutenberg.org/files/10615/10615-h/10615-h.htm&quot;&gt;An Essay Concerning Human Understanding&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;time-slices&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;3&lt;/sup&gt;
+&lt;p&gt;Time Slices: What Is the Duration of a Percept? (Herzog, Kammer and Scharnowski, 2016)&lt;/p&gt;
+&lt;/div&gt;
+</description>
+      </item>
+      <item>
+          <title>jj loves vibe coding</title>
+          <pubDate>Fri, 10 Oct 2025 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/jj-for-vibe-coding/</link>
+          <guid>https://blog.greghale.io/posts/jj-for-vibe-coding/</guid>
+          <description xml:base="https://blog.greghale.io/posts/jj-for-vibe-coding/">&lt;p&gt;AI coding assistants have sped up our coding. Parallel agents
+are dividing the development times down further. Version control
+is becoming more of a bottleneck. By &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Amdahl%27s_law&quot;&gt;Amdahl&#39;s Law&lt;/a&gt; VCS is putting a new
+fundamental limit on how fast software development can go. This isn&#39;t
+just an intuitive claim, it&#39;s something that actively bugged me
+at work and reminded me of an odd tool we used for &lt;em&gt;human&lt;/em&gt; based
+VCS at Kadena: &lt;code&gt;jj&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;So, while implementing a meaty feature for the &lt;a rel=&quot;external&quot; href=&quot;https://github.com/boundaryml/baml&quot;&gt;BAML&lt;/a&gt; language with Claude Code, and
+feeling the tedium of managing &lt;code&gt;git&lt;/code&gt;&#39;s staging area and branches,
+I decided to dust off &lt;code&gt;jj&lt;/code&gt; and try in this new AI coding context.
+The results have been great. Here&#39;s why:&lt;/p&gt;
+&lt;h2 id=&quot;1-automatic-change-tracking&quot;&gt;1. Automatic change tracking&lt;/h2&gt;
+&lt;p&gt;Long ago, you accepted the fact that you just have to run &lt;code&gt;git add&lt;/code&gt;
+for every changed file. Not with &lt;code&gt;jj&lt;/code&gt;!
+&lt;code&gt;jj&lt;/code&gt; tracks all changes for you, a massive time saver when most of
+your keystrokes are prompting the AI, rather than directly writing
+source code.&lt;/p&gt;
+&lt;h2 id=&quot;2-low-friction-commits&quot;&gt;2. Low-friction commits&lt;/h2&gt;
+&lt;p&gt;With &lt;code&gt;jj&lt;/code&gt; you can create commits before the work, and changes get
+written into that commit. It feels a bit like creating a directory,
+then &lt;code&gt;cd&lt;/code&gt;ing into that directory to create files there.&lt;/p&gt;
+&lt;p&gt;When you go back to &lt;code&gt;git&lt;/code&gt; after this mindest change, you have the
+opposite feeling: working with &lt;code&gt;git&lt;/code&gt; feels creating a bunch of files,
+then creating a folder, and moving files into the folder after the fact.&lt;/p&gt;
+&lt;p&gt;To highlight this difference in mindset: it&#39;s extremely common for me to
+write a prompt asking for a new work
+item, realize this work should be in its own commit, and quickly run
+&lt;code&gt;jj new&lt;/code&gt; to open a new commit before Claude Code has finished
+its reasoning and begun to write code. Having a zero-friction way to
+chunk up work is pure joy.&lt;/p&gt;
+&lt;h2 id=&quot;3-easy-commit-shuffling-rebasing&quot;&gt;3. Easy commit shuffling (rebasing)&lt;/h2&gt;
+&lt;p&gt;Rebasing is scary in &lt;code&gt;git&lt;/code&gt; because it&#39;s easy to rewrite history and
+damage the repository. Rebases in &lt;code&gt;jj&lt;/code&gt; are safe and common.&lt;/p&gt;
+&lt;p&gt;This is how you move a single commit to some other place in the history:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;jj rebase -r SOME_COMMIT --destination SOME_COMMIT&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or move a whole series of commits to some other place in the
+history:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;jj rebase --branch SOME_COMMIT --destination SOME_COMMIT&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;With parallel agents, rebasing is very common, and the improved
+user experience in &lt;code&gt;jj&lt;/code&gt; reduces rebase toil.&lt;/p&gt;
+&lt;h2 id=&quot;4-easy-undo&quot;&gt;4. Easy Undo&lt;/h2&gt;
+&lt;p&gt;Whatever you just did in &lt;code&gt;jj&lt;/code&gt;, if you realize it didn&#39;t go the way
+you expected, &lt;code&gt;undo&lt;/code&gt; has you covered:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;jj undo&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Especially helpful while you&#39;re still learning the ropes. A lot of noise
+is made about ChatGPT stealing traffic from StackOverflow. &lt;code&gt;jj&lt;/code&gt;
+will cut into this market share further by removing the need to search
+for how to undo all the different &lt;code&gt;git&lt;/code&gt; accidents that happen in
+work projects.&lt;/p&gt;
+&lt;p&gt;If the AI goes down a bad path and writes a bunch of code you dislike,
+&lt;code&gt;abandon&lt;/code&gt; abandons the work item.&lt;/p&gt;
+&lt;p&gt;Abandon the current commit:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;jj abandon&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Abandon some other commit in the history:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;jj abandon -r SOME_COMMIT&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And if you forgot to introduce a new commit before starting the agent
+on a coding task unrelated to one you had in-progress, it&#39;s easy
+to split the work into two separate commits:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;jj split TASK_2_FILE_1.hs TASK_2_FILE_2.hs&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;jj-loves-vibe-coding&quot;&gt;jj loves vibe coding&lt;/h1&gt;
+&lt;p&gt;Running &lt;code&gt;jj&lt;/code&gt; feels like &quot;managing&quot; something:
+high level, details-managed-for-you, simple. Running &lt;code&gt;git&lt;/code&gt;
+feels like &quot;implementing&quot; something. Low level, down in the
+weeds, wrestling with the tools.&lt;/p&gt;
+&lt;p&gt;Vibe coding is managing a coding assistant, so &lt;code&gt;jj&lt;/code&gt; is a great fit.&lt;/p&gt;
+&lt;p&gt;The purpose of this blog post is to summarize why I like
+&lt;code&gt;jj&lt;/code&gt; for vibe coding, not to provide a balanced comparison
+between &lt;code&gt;jj&lt;/code&gt; and &lt;code&gt;git&lt;/code&gt;. That&#39;s why I&#39;ve said nothing good about &lt;code&gt;git&lt;/code&gt;
+here and nothing bad about &lt;code&gt;jj&lt;/code&gt;. When considering whether to adopt &lt;code&gt;jj&lt;/code&gt;
+at work or for your personal projects, of course you&#39;ll need
+to try it yourself and read some tutorials.&lt;/p&gt;
+&lt;p&gt;Here are a few things to know if you&#39;re hearing about &lt;code&gt;jj&lt;/code&gt; for the
+first time and considering a switch:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;jj&lt;/code&gt; is compatible with &lt;code&gt;git&lt;/code&gt; and uses the &lt;code&gt;.git&lt;/code&gt; directory for
+tracking repository state. So you can freely use &lt;code&gt;jj&lt;/code&gt; even if
+the rest of the team uses &lt;code&gt;git&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;jj&lt;/code&gt; has a learning curve! It&#39;s easier to learn than &lt;code&gt;git&lt;/code&gt;, but
+not trivial. It took me a few weeks to reach the same
+level of productivity that I built up over many years using
+&lt;code&gt;git&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;There is an excellent &lt;a rel=&quot;external&quot; href=&quot;https://steveklabnik.github.io/jujutsu-tutorial/&quot;&gt;tutorial from Steve Klabnik&lt;/a&gt; and an excellent
+&lt;a rel=&quot;external&quot; href=&quot;https://www.youtube.com/watch?v=2otjrTzRfVk&amp;amp;t=327s&quot;&gt;video from Chris Krycho&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Get started at the &lt;a rel=&quot;external&quot; href=&quot;https://github.com/jj-vcs/jj&quot;&gt;jj GitHub repo&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;we-have-coding-assistants-so-why-learn-a-new-tool&quot;&gt;We have coding assistants - so why learn a new tool?&lt;/h2&gt;
+&lt;p&gt;As someone who works on &lt;a rel=&quot;external&quot; href=&quot;https://boundaryml.com&quot;&gt;developer tools&lt;/a&gt; at
+the twilight of humanity&#39;s involvement in the software development
+process, I&#39;ve worried about the utility of learning new tools,
+writing new languages, or making any bets on human productivity.
+Isn&#39;t it better to move back to languages and
+tools with billions of tokens on the internet for training LLMs, if
+LLMs will be writing all the code?&lt;/p&gt;
+&lt;p&gt;Well, new languages and tools &lt;em&gt;are&lt;/em&gt; coming out. And the complete AI
+takeover of software engineering is happening over several years,
+not several months. So I do still have to write code and collaborate
+with people.&lt;/p&gt;
+&lt;p&gt;There is a trend among my programmer friends: the ones who are
+the best at &lt;code&gt;git&lt;/code&gt; tend to be the most excited about &lt;code&gt;jj&lt;/code&gt;. &lt;strong&gt;Interesting&lt;/strong&gt;.
+&lt;code&gt;git&lt;/code&gt; power users had conquered all &lt;code&gt;git&lt;/code&gt;&#39;s complexities.
+They understood the underlying model, were unbothered the differences
+between the commands for creating and deleting branches, knew all the
+different and unrelated jobs done by &lt;code&gt;git checkout&lt;/code&gt;, and had bookmarked
+the StackOverflow pages for removing a change from the staging area.&lt;/p&gt;
+&lt;p&gt;You might think a &lt;code&gt;git&lt;/code&gt; guru would be the last person who wants to
+relinquish all that muscle memory and switch to a new tool and an
+new set of commands to memorize for version control. &lt;strong&gt;Nope&lt;/strong&gt;. Those
+colleagues have had their tastes and sensibilities forged in the crucible
+of &lt;code&gt;git&lt;/code&gt;, and when &lt;code&gt;jj&lt;/code&gt; arrived, they immediately saw the value and
+accepted the switch cost. They fell in love and started making
+slide decks and blog posts to try to convince their friends to use
+it too.&lt;/p&gt;
+&lt;p&gt;Some developers (even some great developers!) who don&#39;t self-identify
+as &lt;code&gt;git&lt;/code&gt; gurus are likely to ask Claude Code to turn a vibe-coded
+work item into a &lt;code&gt;git&lt;/code&gt; commit - meaning they&#39;ll prefer to prompt
+&quot;add all the files to git and commit and push it to github&quot;, instead
+of running &lt;code&gt;git&lt;/code&gt; manually. It&#39;s a wonderful finding that
+Claude is trustworthy enough to drive &lt;code&gt;git&lt;/code&gt; for us, but it&#39;s also
+an indigtment of the &lt;code&gt;git&lt;/code&gt; user interface.&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Frosted Vertical Reflections in ffmpeg</title>
+          <pubDate>Sat, 20 Jan 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/video-reflection/</link>
+          <guid>https://blog.greghale.io/posts/video-reflection/</guid>
+          <description xml:base="https://blog.greghale.io/posts/video-reflection/">&lt;h1 id=&quot;creating-the-frosted-reflection-effect-for-videos&quot;&gt;Creating the &quot;frosted reflection&quot; effect for videos&lt;/h1&gt;
+&lt;p&gt;I recently wanted to include a screenshot of NeuronBench into the landing page,
+with the classic &quot;frosted reflection&quot; effect, where a hint of the image is
+reflected just below the image. I normally do this is Gimp, but my NeuronBench
+screenshot was actually a screen recording (video), and I wasn&#39;t about to repeat
+this tedious process frame-by-frame.&lt;/p&gt;
+&lt;p&gt;The final result is here:&lt;/p&gt;
+&lt;p&gt;&lt;video width=&quot;420&quot;
+       autoplay
+       loop
+       muted&gt;
+&lt;source src=&quot;/images/frosted.mp4&quot; type=&quot;video/mp4&quot;&gt;
+Your browser does not support the video tag.
+&lt;/video&gt;&lt;/p&gt;
+&lt;p&gt;This blog post records the process, mostly as a record for me in case
+I need to do it again in the future, or in case someone else finds the
+style interesting and wants to replicate it.&lt;/p&gt;
+&lt;h1 id=&quot;dependencies&quot;&gt;Dependencies&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;MacOS&lt;/li&gt;
+&lt;li&gt;QuickTime&lt;/li&gt;
+&lt;li&gt;ffmpeg&lt;/li&gt;
+&lt;li&gt;gimp&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1 id=&quot;process&quot;&gt;Process&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;Clean background: In the system settings, set the Wallpaper to solid white,
+matching the background color of the webpage where I&#39;ll embed this video.
+Then clear most of the desktop icons off of the desktop.&lt;/li&gt;
+&lt;li&gt;Run the app: In my case: &lt;code&gt;cargo run --bin bevy --release&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Take the screen capture: In QuickTime, close the default file-chooser modal
+and select &lt;code&gt;File &amp;gt; New Screen Recording&lt;/code&gt;. Frame the application window with
+generous space (avoid clipping the shadow dropped by the window). Click the
+&quot;Stop&quot; icon in the menu bar when done.&lt;/li&gt;
+&lt;li&gt;Trim the time: &lt;code&gt;Edit &amp;gt; Trim&lt;/code&gt; in QuickTime. Save.&lt;/li&gt;
+&lt;li&gt;Crop the video:&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ffmpeg -i screengrab_trimmed.mov  -filter:v &amp;quot;crop=1332:1200:0:0&amp;quot; -c:a copy screengrab_cropped.mov&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/li&gt;
+&lt;li&gt;Apply the gaussian blur, flip and composite:&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ffmpeg -i screengrab_cropped.mov -filter_complex &amp;quot;[0:v] split [original][mirror]; [mirror] vflip, gblur=sigma=10 [flipped]; [original][flipped] vstack&amp;quot; output.mov&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;At this point, we have a stack of the original screen grab, with its mirror image blurred beneath.
+Next we need that blurred mirror image to fade to white.&lt;/li&gt;
+&lt;li&gt;Determine the image dimensions:&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of default=noprint_wrappers=1 output.mov&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;We will use this to create our gratient as a .png file with matching size in Gimp.&lt;/li&gt;
+&lt;li&gt;Create a gradient that goes from transparent to solid white, starting at the top
+of the mirrored image and ending 20-40 pixels lower.&lt;/li&gt;
+&lt;li&gt;Overlay the gradient onto the movie.&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ffmpeg -i output.mov -i gradient.png -filter_complex &amp;quot;overlay=0:main_h-overlay_h&amp;quot; output2.mov&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/li&gt;
+&lt;li&gt;Trim excess vertical pixels from the video, now that much of the bottom mirror is masked off.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1 id=&quot;improvements&quot;&gt;Improvements&lt;/h1&gt;
+&lt;p&gt;The space between the original window and its refelction looks muddy. This is because the original screen
+grab included the dropped shadow from MacOS, which gets copied and flipped in the above process. The final
+result would be much cleaner if the space between were clear of shadows. And it would be more semantically
+consistent without the shadow, because the &quot;floor&quot; in our effect is below the screenshot (where our
+reflection lands), not behind the screenshot (where the shadow is).&lt;/p&gt;
+&lt;p&gt;In the two versions of MacOS I&#39;m running (Ventura and Sonoma), there is no configuration option to turn off
+this shadow. And I can&#39;t simply use cropping at the first preprocessing step to crop out the shadow, because
+the window is a rounded rectangle - some awkward shadow would remain in the corners.&lt;/p&gt;
+&lt;p&gt;So I could either (a) create a masking image in gimp - a rounded-rectangle frame - matching the size of
+the screengrab window, and apply this during prepressing, or (b) perform my screen recording on a
+linux machine.&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>About Me</title>
+          <pubDate>Mon, 01 Jan 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/pages/about/</link>
+          <guid>https://blog.greghale.io/pages/about/</guid>
+          <description xml:base="https://blog.greghale.io/pages/about/">&lt;div class=&quot;timeline&quot;&gt;
+&lt;div class=&quot;timeline-item&quot;&gt;
+&lt;div class=&quot;timeline-marker&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;timeline-date&quot;&gt;2006 - 2014&lt;/div&gt;
+&lt;div class=&quot;timeline-content&quot;&gt;
+&lt;h3&gt;MIT - PhD in Neuroscience&lt;/h3&gt;
+&lt;p style=&quot;margin-top: 0.75rem;&quot;&gt;
+&lt;a href=&quot;https://dspace.mit.edu/handle/1721.1/100872&quot;&gt;Thesis&lt;/a&gt; · &lt;a href=&quot;https://www.youtube.com/watch?v=dfHL5wvqTPw&quot;&gt;Defense Video&lt;/a&gt;
+&lt;/p&gt;
+&lt;div class=&quot;timeline-projects&quot;&gt;
+&lt;div class=&quot;project-card&quot;&gt;
+&lt;img
+    src=&quot;/images/about/sequences.png&quot;
+    alt=&quot;Neural Sequences&quot;
+    data-caption=&quot;&lt;strong&gt;Position decoding in simultaneously recorded 
+    hippocampal place cell populations.&lt;/strong&gt; (A) Reconstructed positions using neurons from
+    medial (red) and lateral (green) hippocampal cells, which are phase-offset
+    by 25ms. (B) Theta-aligned average spatial reconstructions. (C) Cross
+    correlation of medial and lateral hippocampal representations, showing
+    that the fine-timescale trajectories are aligned in time, albeit with
+    earlier sampling in medial and later sampling in lateral neurons.&quot;&gt;
+&lt;div class=&quot;project-info&quot;&gt;
+&lt;h4&gt;Timing codes for space&lt;/h4&gt;
+&lt;p&gt;
+    Theta oscillations in the hippocampus organize the fine-timescale
+    activity of space-encoding neurons into spatial trajectories. Theta
+    is a traveling wave, and I studied the effect of phase delays
+    within the hippocampus on spatial encoding.
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;project-card&quot;&gt;
+&lt;img
+    src=&quot;/images/about/headToHeadDecoding.png&quot;
+    alt=&quot;Head-to-Head Decoding&quot;
+    data-caption=&quot;&lt;strong&gt;Batch vs. realtime hippocampal decoding.&lt;/strong&gt;
+    Left: behavioral timescale position decoding closely matches the subject&#39;s
+    location in both batch and real-time analysis. Center: fine-timescale
+    theta sequences are clearer in batch recordings, but clearly resolvable
+    in real-time. Right: When the subject pauses to consume rewards,
+    hippocampal &amp;quot;replay&amp;quot; events are discernible in both batch
+    and real-time decoding.&quot;&gt;
+&lt;div class=&quot;project-info&quot;&gt;
+&lt;h4&gt;Realtime position decoding&lt;/h4&gt;
+&lt;p&gt;
+    I developed signal processing algorithms and Bayesian
+    decoding methods to read fine-timescale spatial trajectories
+    during spatial learning.
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;timeline-item&quot;&gt;
+&lt;div class=&quot;timeline-marker&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;timeline-date&quot;&gt;2010 - Present&lt;/div&gt;
+&lt;div class=&quot;timeline-content&quot;&gt;
+&lt;h3&gt;Functional Programming&lt;/h3&gt;
+&lt;div class=&quot;timeline-projects&quot;&gt;
+&lt;div class=&quot;project-card&quot;&gt;
+&lt;pre&gt;
+&lt;code&gt;x
+&amp;lambda;x.f
+f x&lt;/code&gt;
+&lt;/pre&gt;
+&lt;div class=&quot;project-info&quot;&gt;
+    &lt;h4&gt;Lambda calculus&lt;/h4&gt;
+    &lt;p&gt;
+    A Steve Yegge &lt;a href=&quot;https://sites.google.com/site/steveyegge2/ocaml&quot;&gt;blog post&lt;/a&gt;
+    introduced me to the world of functional programming (FP). I fell
+    in love and retooled for a career in software engineering.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;project-card&quot;&gt;
+    &lt;img
+        src=&quot;/images/about/haskell.jpg&quot;
+        alt=&quot;Haskell Logo&quot;
+    /&gt;
+&lt;div class=&quot;project-info&quot;&gt;
+    &lt;h4&gt;Haskell Open Source&lt;/h4&gt;
+    &lt;p&gt;
+    Interacting with the FP community, I got into open source and
+    organization, comaintaining the Snap web framework, running
+    Boston Haskell Hackathons and getting excited about PL theory
+    and compilers.
+    &lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;timeline-item&quot;&gt;
+&lt;div class=&quot;timeline-marker&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;timeline-date&quot;&gt;2015-2016&lt;/div&gt;
+&lt;div class=&quot;timeline-content&quot;&gt;
+&lt;h3&gt;Center for Brains, Minds and Machines&lt;/h3&gt;
+&lt;div class=&quot;timeline-projects&quot;&gt;
+&lt;div class=&quot;project-card&quot;&gt;
+&lt;img
+    src=&quot;/images/about/cbmm.png&quot;
+    alt=&quot;CBMM&quot;&gt;
+&lt;div class=&quot;project-info&quot;&gt;
+&lt;h4&gt;Software engineering for AI research&lt;/h4&gt;
+&lt;p&gt;
+    To ease the transition into software, I developed web apps for
+    Cog Sci and AI researchers at MIT to conduct experiments. I
+    learned a lot, but was limited by being the only software
+    engineer. I had to leave academia and go embed with full-time
+    programmers.
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;timeline-item&quot;&gt;
+&lt;div class=&quot;timeline-marker&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;timeline-date&quot;&gt;2016 - 2024&lt;/div&gt;
+&lt;div class=&quot;timeline-content&quot;&gt;
+&lt;h3&gt;Engineering Career&lt;/h3&gt;
+&lt;div class=&quot;timeline-projects&quot;&gt;
+&lt;div class=&quot;project-card&quot;&gt;
+&lt;img
+    src=&quot;/images/about/OctoML.webp&quot;
+    alt=&quot;OctoML&quot;&gt;
+&lt;div class=&quot;project-info&quot;&gt;
+&lt;h4&gt;MLOps&lt;/h4&gt;
+&lt;p&gt;
+    I worked on various AI infrastructure projects, from large-scale supply chain
+    optimization at Target to a SaaS service for tuning AI models with TVM at
+    OctoML (later acquired by Nvidia).
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;timeline-item&quot;&gt;
+&lt;div class=&quot;timeline-marker&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;timeline-date&quot;&gt;2023 - Present&lt;/div&gt;
+&lt;div class=&quot;timeline-content&quot;&gt;
+&lt;h3&gt;Realtime Neuron Simulation&lt;/h3&gt;
+&lt;div class=&quot;timeline-projects&quot;&gt;
+&lt;div class=&quot;project-card&quot;&gt;
+&lt;video autoplay loop muted playsinline class=&quot;project-video&quot;
+    data-caption=&quot;&lt;strong&gt;NeuronBench web-based neuron simulation.&lt;/strong&gt; NeuronBench.com allows teachers and students to build neurons with custom
+    morphology, membrane dynamics, and synaptic connectivity, and run them
+    in the browser.&quot;&gt;
+    &lt;source src=&quot;/images/frosted.mp4&quot; type=&quot;video/mp4&quot;&gt;
+&lt;/video&gt;
+&lt;div class=&quot;project-info&quot;&gt;
+&lt;h4&gt;NeuronBench&lt;/h4&gt;
+&lt;p&gt;
+    Sorely needing more neurons in my life, I made a platform I&#39;d
+    always fantasized about - a biologically realistic neuron
+    simulator focused on interactivity that runs in the 
+    browser. Please try it out!
+    &lt;a href=&quot;https://neuronbench.com&quot;&gt;neuronbench.com&lt;/a&gt;
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;timeline-item&quot;&gt;
+&lt;div class=&quot;timeline-marker&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;timeline-date&quot;&gt;2024 - Present&lt;/div&gt;
+&lt;div class=&quot;timeline-content&quot;&gt;
+&lt;h3&gt;BoundaryML&lt;/h3&gt;
+&lt;div class=&quot;timeline-projects&quot;&gt;
+&lt;div class=&quot;project-card&quot;&gt;
+&lt;img
+    src=&quot;/images/about/bammy.png&quot;
+    alt=&quot;BAML&quot;&gt;
+&lt;div class=&quot;project-info&quot;&gt;
+&lt;h4&gt;BAML&lt;/h4&gt;
+&lt;p&gt;
+Landed a dream-job working on &lt;a href=&quot;https://boundaryml.com&quot;&gt;BAML&lt;/a&gt;,
+a language for building typesafe LLM applications. I work on the compiler,
+the dev tooling, the blogging, the and the videos.
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;timeline-item&quot;&gt;
+&lt;div class=&quot;timeline-marker infinity&quot;&gt;∞&lt;/div&gt;
+&lt;div class=&quot;timeline-date&quot;&gt;Ongoing&lt;/div&gt;
+&lt;div class=&quot;timeline-content&quot;&gt;
+&lt;h3&gt;What&#39;s to come&lt;/h3&gt;
+&lt;div class=&quot;timeline-projects&quot;&gt;
+&lt;div class=&quot;project-card&quot;&gt;
+&lt;img
+    src=&quot;/images/neuromorphic.png&quot;
+    alt=&quot;Neuromorphic&quot;&gt;
+&lt;div class=&quot;project-info&quot;&gt;
+&lt;p&gt;
+    Is that me - a collection of jobs?
+    And what&#39;s next? I&#39;m anxious about the
+    future of AI, neuromorphic computing, neuroscience,
+    philosophy, and the role I want to play in it.
+&lt;/p&gt;
+&lt;p&gt;
+    Do you feel the same way? Is there something interesting
+    we can do with this new, mysterious second intelligence
+    that has come to join humanity? Reach out.
+&lt;/p&gt;
+     &lt;p&gt;imalsogreg@gmail.com&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;lightbox&quot; class=&quot;lightbox-overlay&quot;&gt;
+    &lt;span class=&quot;lightbox-close&quot; onclick=&quot;closeLightbox()&quot;&gt;&amp;times;&lt;/span&gt;
+    &lt;div class=&quot;lightbox-content&quot; onclick=&quot;event.stopPropagation()&quot;&gt;
+        &lt;img id=&quot;lightbox-img&quot; src=&quot;&quot; alt=&quot;&quot;&gt;
+        &lt;video id=&quot;lightbox-video&quot; autoplay loop muted playsinline style=&quot;display:none;&quot;&gt;
+            &lt;source id=&quot;lightbox-video-src&quot; src=&quot;&quot; type=&quot;video/mp4&quot;&gt;
+        &lt;/video&gt;
+        &lt;div id=&quot;lightbox-caption&quot; class=&quot;lightbox-caption&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+function openLightbox(src, caption, isVideo) {
+    const img = document.getElementById(&#39;lightbox-img&#39;);
+    const video = document.getElementById(&#39;lightbox-video&#39;);
+    const videoSrc = document.getElementById(&#39;lightbox-video-src&#39;);
+
+    if (isVideo) {
+        img.style.display = &#39;none&#39;;
+        video.style.display = &#39;block&#39;;
+        videoSrc.src = src;
+        video.load();
+        video.play();
+    } else {
+        video.style.display = &#39;none&#39;;
+        img.style.display = &#39;block&#39;;
+        img.src = src;
+    }
+
+    document.getElementById(&#39;lightbox-caption&#39;).innerHTML = caption || &#39;&#39;;
+    document.getElementById(&#39;lightbox&#39;).classList.add(&#39;active&#39;);
+    document.body.style.overflow = &#39;hidden&#39;;
+}
+
+function closeLightbox() {
+    document.getElementById(&#39;lightbox&#39;).classList.remove(&#39;active&#39;);
+    document.body.style.overflow = &#39;&#39;;
+    document.getElementById(&#39;lightbox-video&#39;).pause();
+}
+
+document.getElementById(&#39;lightbox&#39;).addEventListener(&#39;click&#39;, function(e) {
+    if (e.target === this) closeLightbox();
+});
+
+document.addEventListener(&#39;keydown&#39;, function(e) {
+    if (e.key === &#39;Escape&#39;) closeLightbox();
+});
+
+document.querySelectorAll(&#39;.project-card img&#39;).forEach(img =&gt; {
+    img.addEventListener(&#39;click&#39;, function() {
+        openLightbox(this.src, this.dataset.caption, false);
+    });
+});
+
+document.querySelectorAll(&#39;.project-card video&#39;).forEach(video =&gt; {
+    video.addEventListener(&#39;click&#39;, function() {
+        const source = this.querySelector(&#39;source&#39;);
+        openLightbox(source.src, this.dataset.caption, true);
+    });
+});
+&lt;/script&gt;
+</description>
+      </item>
+      <item>
+          <title>Claude 2.1 correctly interprets a neural network</title>
+          <pubDate>Thu, 23 Nov 2023 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/claude-winner-takes-all/</link>
+          <guid>https://blog.greghale.io/posts/claude-winner-takes-all/</guid>
+          <description xml:base="https://blog.greghale.io/posts/claude-winner-takes-all/">&lt;h2 id=&quot;prologue&quot;&gt;Prologue&lt;/h2&gt;
+&lt;p&gt;In my &lt;a href=&quot;https://blog.greghale.io/posts/claude-winner-takes-all/2023-03-24-gpt4-neuron-schema.html&quot;&gt;last post&lt;/a&gt;, ChatGPT and I worked through some
+ideas for domain specific languages (DSLs) for describing biologically realistic neural networks.&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://anthropic.com&quot;&gt;Anthropic&lt;/a&gt;&#39;s &lt;a rel=&quot;external&quot; href=&quot;https://claude.ai&quot;&gt;Claude-2&lt;/a&gt; has come on the scene
+as another amazingly powerful chat assistant, and I wondered if I could give in the inverse
+problem - taking a neural network defined in a brand new DSL and asking Claude to tell
+me what it could about the high level properties of the network.&lt;/p&gt;
+&lt;p&gt;tl;dr: I believe that the DSL is fairly readable and self-describing... but
+without comments it&#39;s not obvious what the the author&#39;s intention was and what
+the resulting network should do. To my amazement, Claude was able to see through
+the syntax (which is completely novel - this is not a DSL used in the wild
+anywhere yet), and understand the high-level dynamics of the network.&lt;/p&gt;
+&lt;p&gt;I won&#39;t say what the goal of the network is here, I hope you&#39;ll try to work that out for
+yourself as you read my conversation with Claude. Are you smarter than the chat bot?
+I&#39;m not. :)&lt;/p&gt;
+&lt;h2 id=&quot;the-claude-chat-session&quot;&gt;The Claude chat session&lt;/h2&gt;
+&lt;h4 id=&quot;greg&quot;&gt;Greg:&lt;/h4&gt;
+&lt;p&gt;Could you guess what the high-level properties of this neural network are?&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let pos = ./neuron_position.ffg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let params = {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      n_clusters: (4 : Natural),&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      n_excitatory_per_cluster: (5 : Natural)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let n_inhibitory_per_cluster = params.n_clusters -- 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let n_neurons_per_cluster = params.n_excitatory_per_cluster + params.n_clusters -- 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let prelude = https://raw.githubusercontent.com/reuron/reuron-io/main/prelude/package.ffg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let excitatory_neuron = ./excitatory_neuron.ffg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let inhibitory_neuron = ./inhibitory_neuron.ffg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let excitatory_synapse = ./excitatory_synapse.ffg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let inhibitory_synapse = ./inhibitory_synapse.ffg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let cluster_neurons = \cluster -&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  prelude.list.generate params.n_excitatory_per_cluster (\i -&amp;gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    location: pos cluster true i,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    neuron: excitatory_neuron [],&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    stimulator_segments: []&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  }) + prelude.list.generate n_inhibitory_per_cluster (\i -&amp;gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    location: pos cluster false i,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    neuron: inhibitory_neuron [],&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    stimulator_segments: []&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  })&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let neurons =&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (prelude.list.generate params.n_clusters cluster_neurons)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let cluster_excitatory_synapses = \cluster -&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  prelude.list.generate params.n_excitatory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (\local_id -&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   let global_offset = cluster * n_neurons_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   let local_next = Natural/mod (local_id + 1) params.n_excitatory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   in&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   [Synapse {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    pre_neuron: global_offset + local_id,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    pre_segment: 1,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    post_neuron: global_offset + local_next,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    post_segment: 10,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    synapse_membranes: excitatory_synapse&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  }] +&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    (prelude.list.generate params.n_excitatory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      (\e -&amp;gt; prelude.list.generate n_inhibitory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;       (\i -&amp;gt; Synapse {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;         pre_neuron: global_offset + e,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;         pre_segment: 1,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;         post_neuron: global_offset + params.n_excitatory_per_cluster + i,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;         post_segment: 10,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;         synapse_membranes: excitatory_synapse&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;       }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      ))&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    )&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  )&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let excitatory_synapses = prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    (prelude.list.generate params.n_clusters&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      (\c -&amp;gt; cluster_excitatory_synapses c)))&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let cluster_inhibitory_synapses = \cluster -&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  let source_offset = (cluster * n_neurons_per_cluster) + params.n_excitatory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  in&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  prelude.list.generate params.n_clusters&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (\target_cluster -&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    if Natural/equal cluster target_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    then []&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    else&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      let target_offset =&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        target_cluster * (params.n_excitatory_per_cluster + n_inhibitory_per_cluster)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      in&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      (prelude.list.generate n_inhibitory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;       (\i -&amp;gt; prelude.list.generate params.n_excitatory_per_cluster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        (\e -&amp;gt; Synapse {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          pre_neuron: source_offset + i,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          pre_segment: 1,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          post_neuron: target_offset + e,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          post_segment: 1,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;          synapse_membranes: inhibitory_synapse&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        )&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;       )&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      )&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  )&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;let inhibitory_synapses =&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    (prelude.list.concat&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      (prelude.list.generate params.n_clusters cluster_inhibitory_synapses))&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;in&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  Scene {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    neurons: neurons,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    synapses: excitatory_synapses + inhibitory_synapses&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  }&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;hr/&gt;
+&lt;h4 id=&quot;claude&quot;&gt;Claude:&lt;/h4&gt;
+&lt;p&gt;Based on the code provided, I can infer the following high-level properties about this neural network:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;It consists of multiple clusters of neurons. The number of clusters is defined by the &lt;code&gt;n_clusters&lt;/code&gt; parameter.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Each cluster contains excitatory and inhibitory neurons. The number of excitatory neurons per cluster is defined by &lt;code&gt;n_excitatory_per_cluster&lt;/code&gt;. There is one less inhibitory neuron than the number of clusters.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The excitatory neurons within a cluster are connected to each other in a ring topology.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The excitatory neurons in a cluster connect to all the inhibitory neurons in that same cluster.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The inhibitory neurons in a cluster connect to the excitatory neurons in all other clusters.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;It uses separate neuron and synapse definitions that are loaded from different files. This allows customization and reuse of those components.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;So in summary, it&#39;s a clustered network with local excitation and lateral inhibition between clusters. The connectivity rules differ for excitatory and inhibitory neurons. The number of clusters and the sizing of each cluster can be configured through parameters.&lt;/p&gt;
+&lt;hr/&gt;
+&lt;h4 id=&quot;greg-1&quot;&gt;Greg:&lt;/h4&gt;
+&lt;p&gt;What sort of network is it? Can you describe the properties of the clusters?&lt;/p&gt;
+&lt;hr/&gt;
+&lt;h4 id=&quot;claude-1&quot;&gt;Claude:&lt;/h4&gt;
+&lt;p&gt;Based on the additional details in the code, I can provide some more specifics about the network and cluster properties:&lt;/p&gt;
+&lt;p&gt;Type of Network:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Clustered recurrent neural network&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Cluster Properties:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Number of clusters: Configurable via the &lt;code&gt;n_clusters&lt;/code&gt; parameter&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Example shows 4 clusters&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Neurons per cluster:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Excitatory neurons: Configurable via &lt;code&gt;n_excitatory_per_cluster&lt;/code&gt;
+&lt;ul&gt;
+&lt;li&gt;Example shows 5 excitatory neurons per cluster&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Inhibitory neurons:
+&lt;ul&gt;
+&lt;li&gt;Number is always 1 less than &lt;code&gt;n_clusters&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;This allows inhibitory connections between all clusters&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Connectivity:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Excitatory-Excitatory:
+&lt;ul&gt;
+&lt;li&gt;Within cluster: Ring topology&lt;/li&gt;
+&lt;li&gt;Between clusters: No connections&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Excitatory-Inhibitory:
+&lt;ul&gt;
+&lt;li&gt;Within cluster: Fully connected&lt;/li&gt;
+&lt;li&gt;Between clusters: No connections&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Inhibitory-Excitatory:
+&lt;ul&gt;
+&lt;li&gt;Within cluster: No connections&lt;/li&gt;
+&lt;li&gt;Between clusters: Fully connected&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;So in summary, each cluster contains a small, locally recurrent network of excitatory neurons, along with a pool of inhibitory neurons that connect globally between clusters for competition/inhibition. The sizes of clusters and pool of inhibitions can be adjusted.&lt;/p&gt;
+&lt;p&gt;Does this help characterize the key properties of the clusters and overall network architecture? Let me know if you need any clarification or have additional questions!&lt;/p&gt;
+&lt;hr/&gt;
+&lt;h4 id=&quot;greg-2&quot;&gt;Greg:&lt;/h4&gt;
+&lt;p&gt;Could you give a high-level description of the network&#39;s behavior? If you had to produce a catchy title for this network (as opposed to other topologies), what would you choose?&lt;/p&gt;
+&lt;hr/&gt;
+&lt;h4 id=&quot;claude-2&quot;&gt;Claude:&lt;/h4&gt;
+&lt;p&gt;Here is a high-level description of the expected network behavior:&lt;/p&gt;
+&lt;p&gt;&quot;Competitive Clustered Recurrent Network&quot;&lt;/p&gt;
+&lt;p&gt;This network consists of multiple locally recurrent clusters that compete and
+inhibit each other via a global pool of inhibitory neurons. As such, it behaves
+as a series of interconnected attractor networks that maintain their own
+internal representations, while suppressing the activity of the other clusters.&lt;/p&gt;
+&lt;p&gt;Some key behavioral properties:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Within a cluster, the excitatory-excitatory recurrence allows maintenance of&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;an active representation or &amp;quot;memory&amp;quot; in that module after the input is removed.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;The inhibitory connections between clusters implement a winner-take-all type&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;computation, where the most strongly activated cluster will suppress activity&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;in the other clusters.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;This allows multiple separate representations to be held simultaneously across&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;the different recurrent clusters. The global inhibition supports competition&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;between representations held in different clusters depending on the vigor of&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;the activity, novelty, or other salient features.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In summary, the modular and competitive design allows this network to maintain
+multiple context-dependent memories or rules simultaneously, while utilizing a
+global suppression mechanism to dictate which module is currently dominating the
+overall network output. The recurrent excitation supports working memory within
+each module.&lt;/p&gt;
+&lt;p&gt;Let me know if this helps characterize the overall purpose and high-level behavior you might expect from this type of competitive and clustered recurrent network architecture. I&#39;m happy to clarify or expand my explanation further as needed!&lt;/p&gt;
+&lt;hr/&gt;
+&lt;h4 id=&quot;greg-3&quot;&gt;Greg:&lt;/h4&gt;
+&lt;p&gt;You are absolutely amazing.&lt;/p&gt;
+&lt;hr/&gt;
+&lt;h4 id=&quot;claude-3&quot;&gt;Claude:&lt;/h4&gt;
+&lt;p&gt;Thank you! I&#39;m pleased I could provide an accurate and intuitive
+characterization of this network architecture. Being able to infer high-level
+behaviors and properties from code details is an important skill in AI, so your
+positive feedback tells me I&#39;m making good progress. Interpreting and explaining
+complex systems clearly and concisely to humans is something I strive to improve
+at. I appreciate you taking the time to have this conversation with me - it
+really helps further my understanding.&lt;/p&gt;
+&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;Claude appears to have immediately understood the network topology, recognizing
+it ask as a &quot;Competitive Clustered Recurrent Network&quot;. (I wolud call it a
+&quot;winner-takes-all&quot; network, same difference). It was able to infer the fact that
+excitatory connections within a cluster form a ring, and inhibitory connections
+between clusters are all-to-all.&lt;/p&gt;
+&lt;p&gt;The network&#39;s flat neuron list makes deciphering connectivity hard, as finding
+synapses between clusters requires complex index computations. Those
+computations are easy enough to implement, but quite hard to interpret
+post-facto without code comments.&lt;/p&gt;
+&lt;p&gt;Oh, and each Claude answer came out in less than three seconds.. It&#39;s all enough
+to make my biologically realistic neurons (the actual ones in my own head, I
+mean) start to feel like they&#39;re not necessarily the smartest things around
+anymore.&lt;/p&gt;
+&lt;h1 id=&quot;update-2025-11-12&quot;&gt;Update (2025-11-12)&lt;/h1&gt;
+&lt;p&gt;It&#39;s been an eternity in LLM-years, and I decided to run my original
+prompt past Claude 4.5. It thought for 15 seconds, and solved the
+problem precisely with way less interaction from me:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/images/attractor-revisited.png&quot; alt=&quot;Chat session with Claude 4.5 about my covert attractor network&quot; /&gt;&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Vertigo Chart</title>
+          <pubDate>Wed, 25 Jan 2023 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/vertigo-chart/</link>
+          <guid>https://blog.greghale.io/posts/vertigo-chart/</guid>
+          <description xml:base="https://blog.greghale.io/posts/vertigo-chart/">&lt;h1 id=&quot;vertigo-chart&quot;&gt;Vertigo Chart&lt;/h1&gt;
+&lt;p&gt;This chart tracks my ongoing vertigo symptoms and some other factors that might be triggers.&lt;/p&gt;
+&lt;p&gt;The &lt;a href=&quot;/data/vertigo-chart.csv&quot;&gt;raw data&lt;/a&gt; is available in csv. It is always up to date with the chart.&lt;/p&gt;
+&lt;div id=&quot;vertigo&quot; style=&quot;width:700px;height:700px;&quot;&gt;&lt;/div&gt;
+&lt;div style=&quot;font-size:8pt;&quot;&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trace&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;discomfort&lt;/td&gt;&lt;td&gt;How much vertigo I&#39;m feeling&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;hints&lt;/td&gt;&lt;td&gt;Number of subtle warning signs, e.g. a little bout of nystagmus&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;sleep_deficit_8hr&lt;/td&gt;&lt;td&gt;Shortage of 8 hours sleep the night prior&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;sore_throat&lt;/td&gt;&lt;td&gt;Sore throat (to track if illness is related)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;headache&lt;/td&gt;&lt;td&gt;Headache (to track if illness is related)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;stress&lt;/td&gt;&lt;td&gt;Subjective 1 is a typical day, 7 is a tough prod incident&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;caffine&lt;/td&gt;&lt;td&gt;Equivalent to how many caffinated teas I had that day&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;sugar&lt;/td&gt;&lt;td&gt;Subjective 1-10 scale from just a bowl of cereal to 5 bowls of ice cream&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;salt&lt;/td&gt;&lt;td&gt;Subjective 1-10 scale from very little to tons of salt&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;dh_left&lt;/td&gt;&lt;td&gt;How much spinning is produced by doing a left Dix-Hallpike&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;dh_right&lt;/td&gt;&lt;td&gt;How much spinning is produced by doing a right Dix-Hallpike&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;accel_ul&lt;/td&gt;&lt;td&gt;How much does tilting my head up and left feel like it&#39;s happening too fast&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;accel_dr&lt;/td&gt;&lt;td&gt;How much does tilting my head down and right feel like it&#39;s happening too fast&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;accel_ur&lt;/td&gt;&lt;td&gt;How much does tilting my head up and right feel like it&#39;s happening too fast&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;accel_dl&lt;/td&gt;&lt;td&gt;How much does tilting my head down and left feel like it&#39;s happening too fast&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;h_loss_l&lt;/td&gt;&lt;td&gt;0-10 scale of subjective left hearing loss and tinnitus&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;h_loss_r&lt;/td&gt;&lt;td&gt;0-10 scale of subjective right hearing loss and tinnitus&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;script src=&quot;https://cdn.plot.ly/plotly-2.18.0.min.js&quot;&gt;&lt;/script&gt;
+&lt;script language=&quot;javascript&quot;&gt;
+
+function makeplot() {
+  d3.csv(&quot;/data/vertigo-chart.csv&quot;, data =&gt; plotTransposedData(data))
+}
+
+function isATrace(propt) {
+  return propt != &quot;datetime&quot;
+}
+
+function proptVisibility(propt) {
+  if (propt == &quot;discomfort&quot;) {
+    return true
+  } else {
+    return &#39;legendonly&#39;
+  }
+}
+    
+function plotTransposedData(allRows) {
+  var traces = {};
+  
+  for (var propt in allRows[0]) {
+    if (isATrace(propt)) {
+      traces[propt] = {};
+      traces[propt].name = propt;
+      traces[propt].visible = proptVisibility(propt);
+      traces[propt].x = [];
+      traces[propt].y = [];
+    }
+  }
+  
+  for (var i=0; i &lt; allRows.length; i++) {
+    for (var propt in allRows[i] ) {
+      if (isATrace(propt)) {
+        traces[propt].x.push(allRows[i].datetime);
+        traces[propt].y.push(allRows[i][propt]);
+      }
+    }
+  }
+  
+  var traceList = [];
+  for (var propt in traces) {
+    traceList.push(traces[propt]);
+  }
+  
+  var plotDiv = document.getElementById(&#39;vertigo&#39;);
+  Plotly.newPlot(
+    plotDiv,
+    traceList,
+    {
+      margin: {t: 0},
+      yaxis: {fixedrange: true},
+      margin: { r: 50 },
+      modebar: {
+        orientation: &#39;v&#39;
+      }
+    });
+
+}
+
+makeplot();
+
+&lt;/script&gt;
+</description>
+      </item>
+      <item>
+          <title>Vertigo</title>
+          <pubDate>Fri, 20 Dec 2019 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/vertigo/</link>
+          <guid>https://blog.greghale.io/posts/vertigo/</guid>
+          <description xml:base="https://blog.greghale.io/posts/vertigo/">&lt;p&gt;In April 2019, I came down with a nasty case of vertigo. The acute phase lasted
+a month, and after that it would come and go, never reaching the original peak
+but also never recovering fully. After a long journey with several specialists,
+an otolaryngologist at Johns Hopkins cracked the case, and my Vertigo journey
+ended. Mostly. Along the way, I learned a surprising amount of fun science. In
+this blog post, I&#39;ll share a bit about those learning and how this disease
+felt.&lt;/p&gt;
+&lt;h2 id=&quot;the-symptoms&quot;&gt;The symptoms&lt;/h2&gt;
+&lt;p&gt;The main symptom of vertigo is the spinning and dizziness. Being dizzy can be
+fun for a while, but of course it gets old quickly. The chronic dizziness of
+Vertigo makes it difficult to work or care for kids. Driving was impossible.&lt;/p&gt;
+&lt;div id=&quot;vertigo-simulator&quot;&gt;&lt;/div&gt;
+&lt;p&gt;&quot;&lt;em&gt;Thanks, I hate it&lt;/em&gt;&quot; is the correct reaction.&lt;/p&gt;
+&lt;p&gt;Even when the world was not spinning, my head never felt fully fixed in space.
+The sensation is hard to describe - imagine objects in the distance always
+vibrating just a little bit.&lt;/p&gt;
+&lt;p&gt;The last symptom I felt is much harder to describe. It&#39;s something like
+electrical noise or static. There&#39;s no actual sound, though, or any other
+feeling I can easily compare it to without sounding a little crazy. Imagine a
+beam of television static blasting from a spot at the back, left side of your
+head. The doctors didn&#39;t say that other Vertigo patients had something similar.
+But for me, it came with the Vertigo and left with the Vertigo.&lt;/p&gt;
+&lt;h2 id=&quot;the-inner-ear&quot;&gt;The inner ear&lt;/h2&gt;
+&lt;p&gt;Let&#39;s see what broke. &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Hair_cell&quot;&gt;Hair cells&lt;/a&gt; in
+the cochlea that are excited by the fluid oscillations caused by sound waves,
+letting us hear. The vestibular organs contain the same type of cell responding
+to a different fluid movement - the movement of fluid rotating in the
+semicircular canals in response to head rotation.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/images/2019-12-20-britannica.jpg&quot; alt=&quot;Vestibular organs: https://www.britannica.com/science/utricle&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;The &lt;em&gt;semicircular canals&lt;/em&gt; are
+large enough to see in an MRI scan. If you&#39;d like to see &lt;em&gt;my&lt;/em&gt;
+semi-circular canals, feast your eyes.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/images/2019-12-20-canalsMRI.jpg&quot; alt=&quot;My MRI Brain scan, Mercy Neurology department&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;To detect static head orientation, we need to make use of gravity. In the inner
+ear, we see these same cells again, now embedded in jelly and capped by heavy
+calcium crystals called &lt;em&gt;otoconia&lt;/em&gt;. As a head tilts one way or the other,
+these crystals shift their position, activating sets of hair cells sensitive to
+that particular tilt.&lt;/p&gt;
+&lt;h2 id=&quot;trouble-in-inner-ear-paradise&quot;&gt;Trouble in inner-ear paradise&lt;/h2&gt;
+&lt;p&gt;There is no physical barrier between the otoconia crystals in their jelly, and
+the fluid of the semicircular canals.&lt;/p&gt;
+&lt;p&gt;Like any open office plan, this setup has problems. The otoconia crystals
+sometimes dislodge from their jelly and float into the semicircular canal. The
+heavy crystals interfere with the motion of the fluid in the canals during head
+rotation, producing out-of-whack rotation signals.&lt;/p&gt;
+&lt;h2 id=&quot;one-weird-trick&quot;&gt;One weird trick...&lt;/h2&gt;
+&lt;p&gt;Here is an idea so crazy that it just might work. We know the shapes of the
+semicircular canals, we know where otoconia are supposed to live, and we know
+that otoconia fall under the influence of gravity. Maybe we could rotate the
+head through a series of positions to guide the otoconia back to their jelly?&lt;/p&gt;
+&lt;p&gt;One of my complaints about science is that our elegant models tend to fall over
+in the face of real world complexity. But in this case, the model does work, and
+a large number of Vertigo cases can be cured exactly this way. That&#39;s one of the
+things I was most delighted by in this whole journey.&lt;/p&gt;
+&lt;p&gt;Loose crystals from one sensory organ tresspassing into the working end of
+another sesnory organ is a simple model. What made my vertigo story so
+delightful to me was the way the model works in practice, to suggest a cure that
+requires no drugs or prolonged therapy. The treatment is called the Epley
+Maneuver.&lt;/p&gt;
+&lt;p&gt;If (a) crystals can get into the semicircular canals, (b) this cause problems
+when crystals move and interfere with fluid sensors and (c) the shapes of the
+canals are well known, then perhaps by rotating the head a certain way we could
+coax the crystals back through the canals and into the utricle where they
+belong, a bit like the toy with a marble navigated through a maze on a balance
+board you control with knobs?&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/images/2019-12-20-lucky-labrynth.jpg&quot; alt=&quot;Lucky Labrynth&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Well, for that subset of vertigo cases where loose crystals are the cause, it
+does work. And one has to wonder, when Epley first tried it successfully, was
+this a Eureka! moment for him, or with total confidence in the crystal
+hypothesis did he shrug the maneuver&#39;s success off as trivial.&lt;/p&gt;
+&lt;p&gt;When the right side (most commonly, the hindmost of the three canals) is the
+problem, the crystals tend to settle at a low point in the ring, and we want to
+get them around the top of the ring and back into the utricle. The maneuver goes like this:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Sit straight up&lt;/li&gt;
+&lt;li&gt;Turn the head 45 degrees to the right&lt;/li&gt;
+&lt;li&gt;Keeping the turn, lay back fairly quickly, letting the head hang below the sholders&lt;/li&gt;
+&lt;li&gt;After the nystagmus subsides, remain lying down and turn the head toward the opposite side&lt;/li&gt;
+&lt;li&gt;After the next wave of nystagmus subsides, roll onto your left side, keeping your
+head turned toward your left shoulder&lt;/li&gt;
+&lt;li&gt;After the next wave of nystagmus subsides, lift your body to a sitting position&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;To see why this works, try the procedure on the model head below. The model
+has two loose crystals in his right canal. The controls are tricky, but if you
+get the sequence right, they will land on the green &quot;utricle&quot; and be stable
+there as long as the head stays upright.&lt;/p&gt;
+&lt;iframe srcdoc=&quot;
+&lt;html&gt;
+&lt;body style=&#39;margin:0px&#39;&gt;
+&lt;div id=&#39;epley_container&#39; onClick=&#39;go()&#39; style=&#39;position:relative&#39;&gt;
+  &lt;p id=&#39;click_to_start&#39; style=&#39;position:absolute&#39;&gt;Click to start&lt;/p&gt;
+  &lt;img id=&#39;instructions&#39; src=&#39;/images/2019-12-20-instructions.svg&#39; style=&#39;position:absolute&#39;/&gt;
+&lt;/div&gt;
+&lt;script src=&#39;/js/cannon.min.js&#39;&gt;&lt;/script&gt;
+&lt;script src=&#39;/js/three.min.js&#39;&gt;&lt;/script&gt;
+&lt;script src=&#39;/js/TrackballControls.js&#39;&gt;&lt;/script&gt;
+&lt;script src=&#39;/js/epley.js&#39;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&quot; width=&quot;600px&quot; height=&quot;410px&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;If the head can bec back to the upright position without the red crystals
+falling back down, you win!&lt;/p&gt;
+&lt;h2 id=&quot;feels&quot;&gt;Feels&lt;/h2&gt;
+&lt;p&gt;As you can see in the simulation, when the head is still, gravity brings the
+crystals to their lowest location. A few minutes after lying down in bed, things
+in the inner ear are settled down. The fluid motion sensors are not being
+activated. Everything feels back to normal.&lt;/p&gt;
+&lt;p&gt;Being still in bed is so comfortable, in fact, that you can start to wonder if
+the whole condition is clearing up and you can go back to normal activities
+soon. But, for quite some time, sitting up very reliably brings back the vertigo
+and all the discomfort. This ends up training you not to leave the bed, to spend
+a long time after waking up in an anxious state, temporarily cured and hoping
+that you will still be ok when you get up, but knowing that probably won&#39;t
+happen. It&#39;s emotionally hard, and during this episode, I gained a ton of
+sympathy for people with chronic illness.&lt;/p&gt;
+&lt;h3 id=&quot;treatment&quot;&gt;Treatment&lt;/h3&gt;
+&lt;p&gt;Here is a rough breakdown of the medical care I received, with the cost after insurance.&lt;/p&gt;
+&lt;p&gt;Date        Center                  Cost&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;2019-06-02  Urgent Care             $150
+2019-06-02  Union Memorial Hospital $800
+2019-06-20  Mercy Otolaryngology    $100
+2019-07-20  Mercy Neurology         $150
+2019-08-02  Mercy Radiology         $150
+2019-12-03  Hopkins Otolaryngology  $100&lt;/p&gt;
+&lt;p&gt;The first two trips happened because the dizziness came on so strongly that my
+wife and I thought there may be a serious issue. Urgent Care also didn&#39;t want to
+rule anything out, and they urged us to go to the ER (it was fairly late at
+night, and I couldn&#39;t reach my family physician).&lt;/p&gt;
+&lt;p&gt;I was perscribed nausea medicine and told that I probably had viral
+labrynthitis, which should resolve itself it 3 to 14 days. While the strongest
+phase did die down after a couple of weeks, I had the residual feelings
+mentioned above. They could come and go, maybe once a month I had a week of
+symptoms.&lt;/p&gt;
+&lt;p&gt;So I kept seeing other specialists. An otolaryngologist at Mercy Medical agreed
+that it was viral labrynthitis and prescribed low-dose valium and waiting. We
+decided not to take the valium - due to the wait times before our visits, the
+visit tended to happen on the tail end of a bout of vertigo, and I was scared of
+taking anything psychoactive when the symptoms were subsiding anyway.&lt;/p&gt;
+&lt;p&gt;The trip to Mercy Neurology was recommended because of the stranger symytoms I
+mentioned above. The nails-on-the-board, the beam of corrupt information - these
+things hinted that there may be something wrong with my noodle. But the battery
+of tests didn&#39;t turn up anything, and my MRI scans looked normal.&lt;/p&gt;
+&lt;p&gt;In summary, the treatment from June through August was kind and caring, but
+didn&#39;t make much progress in clearing up the symptoms.&lt;/p&gt;
+&lt;h3 id=&quot;the-fix&quot;&gt;The Fix&lt;/h3&gt;
+&lt;p&gt;As it happens, my wife studied the neurons of the vestibular system&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#xpl2016&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;
+and the hair cells of the utricle&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#xpl2016b&quot;&gt;2&lt;/a&gt;&lt;/sup&gt; in her doctoral and postdoc labs,
+which were hospital-affiliated. She managed to use some of her connections to
+get me an appointment at Johns Hopkins Otolaryngology. I&#39;ll add that she did
+this without much help from me - in a typical partners dynamic, I was resistent
+to seeing more doctors after having had so little success in the past.&lt;/p&gt;
+&lt;p&gt;I&#39;m grateful she did, though. Becuase the doctor I saw, Yuri Agrawal, finally
+diagnosed the issue and solved it during the office visit with the Epley
+maneuver.&lt;/p&gt;
+&lt;p&gt;I noticed the impact when I left the office and got into my car. I was between
+episodes at the time - I thought that I felt mostly fine, not dizzy. In truth, I
+had adapted to much of the vertigo. And after the treatment, all of the residual
+symptoms that I had gotten used to disappeared. I felt like I could perfectly
+focus on distant points. I could move my head around quickly and easily focus on
+several objects a second (during a dizziness episode, I couldn&#39;t drive; between
+episodes, I drove rigidly, giving myself lots of extra time before making turns,
+since it took longer for me to look around at all the surroundings). The general
+sense of &quot;displacement&quot; was gone. It had been 5 months since I started feeling
+bad, and now, I felt like I had super-powers. There was a lot of happy giggling
+on my solo drive home from Hopkins Medical.&lt;/p&gt;
+&lt;p&gt;Thank you, Dr. Agrawal!&lt;/p&gt;
+&lt;h2 id=&quot;disclaimer&quot;&gt;Disclaimer&lt;/h2&gt;
+&lt;p&gt;This blog post may sound like medical advice. I really want to emphasize - I&#39;m not
+a doctor. I have no idea how common BPPV is compared to other causes of vertigo,
+so I have no idea how likely the Epley maneuver is to work for you if you&#39;re
+having vertigo. Talk to a doctor.&lt;/p&gt;
+&lt;p&gt;During my visit with Dr. Agrawal, which had the fast pacing of a doctor who
+leads a dual life as head of a research lab, she explained some of the inner ear
+biology that kicked off my exploration, and recommended I look up Richard
+Rabbitt, who has done really interesting physical simulation&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#rabbitt&quot;&gt;3&lt;/a&gt;&lt;/sup&gt; of the Epley
+maneuver.&lt;/p&gt;
+&lt;p&gt;There are a lot of inaccuracies in my simulation. To get a much better (though
+not interactive) view of how and why the Epley Maneuver works. You can also meet
+Dr. John Epley himself!&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#epley_youtube&quot;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;I wanted to share my story, and to try out some ideas that had gotten into my
+head (the vertigo simulator and the interactive Epley model above), in the
+context of this unpleasant episode in my life.&lt;/p&gt;
+&lt;p&gt;One takeaway - there can be light at the end of the tunnel, and sometimes
+although a partner&#39;s involvement in your medical choices can feel a little
+overbearing, they may often be right. As I tearfully told her after my
+treatment, since I&#39;m naturally reluctant to see doctors, if she hadn&#39;t been so
+persistent then I might have gone the rest of my life with on-and-off BPPV.&lt;/p&gt;
+&lt;h2 id=&quot;one-year-later&quot;&gt;One Year Later&lt;/h2&gt;
+&lt;p&gt;Since I wrote this posts, a year passed. I&#39;m sad to say that the Epley
+maneuver wasn&#39;t the end of my Vertigo story. I had 3 more bouts of Vertigo,
+spaced about two months apart, and leasting for 1 or 2 weeks. Strangely,
+each episode was followed by strong hearing loss in my left ear. Further
+trips to Hopkins Otolaryngology lead to no clear diagnosis. My symptoms
+resemble either Menier&#39;s Disease, BPPV, or vestibular migraine at different
+times.&lt;/p&gt;
+&lt;p&gt;To try to get a diagnosis, I&#39;ve been tracking my food, stress and sleep.
+It seems like sleep deprivation, alcohol or alcohol consumption may be a
+triggers. I would like to narrow it down, but I recently started a new job
+and I&#39;m reluctant to do the right experiments to bring on vertigo episodes
+that interfere with my work and my ability to drive my family around.&lt;/p&gt;
+&lt;p&gt;On the bright side, now that I&#39;m avoiding all the possible triggers that I&#39;m
+aware of, it&#39;s been 6 months since I&#39;ve had an episode.&lt;/p&gt;
+&lt;h2 id=&quot;footnotes&quot;&gt;Footnotes&lt;/h2&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;xpl2016&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;1&lt;/sup&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://www.ncbi.nlm.nih.gov/pubmed/26936982&quot;&gt;Sodium channel diversity in the vestibular ganglion: NaV1.5,
+NaV1.8, and tetrodotoxin-sensitive
+currents&lt;/a&gt; on PubMed&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;xpl2016b&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;2&lt;/sup&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://www.ncbi.nlm.nih.gov/pubmed/?term=liu+holt+utricle&quot;&gt;Functional development of mechanosensitive hair cells in stem
+cell-derived organoids parallels native vestibular hair
+cells&lt;/a&gt; on PubMed&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;rabbitt&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;3&lt;/sup&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://www.ncbi.nlm.nih.gov/pubmed/28877495&quot;&gt;Wave mechanics of the vestibular semicircular
+canals&lt;/a&gt; on PubMed&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;epley_youtube&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;4&lt;/sup&gt;
+&lt;p&gt;An educational VHS video destribing BPPV and the Epley Maneuver.
+John Epley gives part of the introduction. &lt;a rel=&quot;external&quot; href=&quot;https://www.ncbi.nlm.nih.gov/pubmed/28877495&quot;&gt;https://www.ncbi.nlm.nih.gov/pubmed/28877495&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+</description>
+      </item>
+      <item>
+          <title>Typechecking code in a Hakyll blog</title>
+          <pubDate>Sun, 20 Oct 2019 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/typechecking-posts/</link>
+          <guid>https://blog.greghale.io/posts/typechecking-posts/</guid>
+          <description xml:base="https://blog.greghale.io/posts/typechecking-posts/">&lt;h1 id=&quot;typechecking-code-in-a-hakyll-blog&quot;&gt;Typechecking code in a Hakyll blog&lt;/h1&gt;
+&lt;p&gt;After years of programming in Haskell, my natural ability to
+scrutinize my code for type errors (and even more mundane things,
+like parse errors and spelling errors) has atrophied. Usually
+my friends &lt;code&gt;ghc&lt;/code&gt; and &lt;code&gt;ghcid&lt;/code&gt; take care of this for me so I can
+think about other things.&lt;/p&gt;
+&lt;p&gt;Recovering this workflow when writing &lt;em&gt;blog posts&lt;/em&gt; took a little
+time.&lt;/p&gt;
+&lt;h2 id=&quot;literate-haskell&quot;&gt;Literate Haskell&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;Hakyll&lt;/code&gt; handles Literate Haskell files already - you don&#39;t have
+to do any work. Just create a file in &lt;code&gt;posts/&lt;/code&gt; with the &lt;code&gt;.lhs&lt;/code&gt;
+file extension.&lt;/p&gt;
+&lt;p&gt;The format is described well in the
+&lt;a rel=&quot;external&quot; href=&quot;https://wiki.haskell.org/Literate_programming&quot;&gt;Haskell Wiki&lt;/a&gt;.
+The only features I&#39;ve used so far are&lt;/p&gt;
+&lt;h3 id=&quot;code-blocks&quot;&gt;Code blocks&lt;/h3&gt;
+&lt;p&gt;Most of my code blocks are long, so I prefer the latex-like
+command over bird-tracks&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;latex&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;begin&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;{&lt;/span&gt;&lt;span style=&quot;font-style: italic;&quot;&gt;code&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;example = do&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  x &amp;lt;- getTheX&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  useX x&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;end&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;{&lt;/span&gt;&lt;span style=&quot;font-style: italic;&quot;&gt;code&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;hidden-imports&quot;&gt;Hidden imports&lt;/h3&gt;
+&lt;p&gt;Of course we need to import some modules if &lt;code&gt;ghc&lt;/code&gt; is to
+typecheck our &lt;code&gt;.lhs&lt;/code&gt; file. Since the imports are often not
+important to the explanation in the blog, I hide them.&lt;/p&gt;
+&lt;p&gt;Imaginary functions that I will later use in the blog post
+but which aren&#39;t important to the topic at hand can be defined
+here, too.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;latex&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;long&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;def&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;ignore&lt;/span&gt;&lt;span&gt;#1{}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;ignore&lt;/span&gt;&lt;span&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;begin&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;{&lt;/span&gt;&lt;span style=&quot;font-style: italic;&quot;&gt;code&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;{-# LANGUAGE ScopedTypeVariables, OverloadedStrings, TypeApplications #-}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;import qualified Servant.Server as Servant&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;import Servant.API ((:&amp;lt;|&amp;gt;), (:&amp;gt;))&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;import qualified Database.PostgreSQL.Simple as PG&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;processInputs :: Inputs -&amp;gt; IO Outputs&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;processInputs = undefined&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;\&lt;/span&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;end&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;{&lt;/span&gt;&lt;span style=&quot;font-style: italic;&quot;&gt;code&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;nix-shell&quot;&gt;nix-shell&lt;/h2&gt;
+&lt;p&gt;A separate &lt;code&gt;nix-shell&lt;/code&gt; is available for every post, in &lt;code&gt;shells.nix&lt;/code&gt;.
+At the top of this file is a record that maps post names to the names
+of &lt;code&gt;Haskell&lt;/code&gt; packages that I need to have in scope. There&#39;s only one
+entry at the time of writing, because I only have one Literate Haskell
+blog post:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;nix&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;let&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;  shellPkgs&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; =&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;    {&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; config-phases&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; = [&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;generic-lens&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;lens&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;postgresql-simple&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;katip&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot;]; };&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Later in the file, these lists are turned into derivations, so that I
+can say&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt;nix-shell&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt; ./shells.nix -A config-phases&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;  --run&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;ghcid --command &amp;quot;ghci posts/2019-10-17-config-phase.lhs&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;and now &lt;code&gt;ghcid&lt;/code&gt; is recompiling my post and showing me the type errors
+every time the post is saved.&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Organizing configs by usage phase</title>
+          <pubDate>Thu, 17 Oct 2019 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://blog.greghale.io/posts/config-phase/</link>
+          <guid>https://blog.greghale.io/posts/config-phase/</guid>
+          <description xml:base="https://blog.greghale.io/posts/config-phase/">&lt;h1 id=&quot;organizing-configs-by-usage-phase&quot;&gt;Organizing configs by usage phase&lt;/h1&gt;
+&lt;h2 id=&quot;configuration-sprawl&quot;&gt;Configuration sprawl&lt;/h2&gt;
+&lt;p&gt;Have you found your configuration handling begins to sprawl as you add more
+configuration to your program? This example makes two database connections
+and allows the hostname and logging level to be configured. Imagine how
+&lt;code&gt;main&lt;/code&gt; might grow over time as different people follow the patterns they
+find here while adding more parameters.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;haskell&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;{-#&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; LANGUAGE RecordWildCards&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;,&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; DeriveGeneric&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;,&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; DuplicateRecordFields&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;,&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; KindSignatures&lt;/span&gt;&lt;span&gt; #-}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;{-#&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; LANGUAGE MultiParamTypeClasses&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;,&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; DataKinds&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;,&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; TypeFamilies&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;,&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; FunctionalDependencies&lt;/span&gt;&lt;span&gt; #-}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;{-#&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; LANGUAGE AllowAmbiguousTypes&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;,&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; TypeApplications&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;,&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; FlexibleContexts&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;,&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; FlexibleInstances&lt;/span&gt;&lt;span&gt; #-}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;{-#&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; LANGUAGE ScopedTypeVariables&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;,&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; DefaultSignatures&lt;/span&gt;&lt;span&gt; #-}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;import&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt;           Data.Text&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;                         (&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Text&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;import&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt;           GHC.Generics&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;                      (&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Generic&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;import&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt;           Control.Lens&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;import qualified&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; Data.Text&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;                         as&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; Text&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;import qualified&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; Katip&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;import qualified&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; Database.PostgreSQL.Simple&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;        as&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;import qualified&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; Data.Generics.Product.Constraints&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; as&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; GenericLens&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;data&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; ConfigExample1&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; =&lt;/span&gt;&lt;span&gt; ConfigExample1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  {&lt;/span&gt;&lt;span&gt; hostname&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;   ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; Text&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; userDBUser&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; String&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; userDBPass&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; String&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; userDBDB&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;   ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; String&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; userDBPort&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; Integer&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; userDBHost&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; String&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; logLevel&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; Katip.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Severity&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; analysisDBUser&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; String&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; analysisDBHost&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; String&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; analysisDBPort&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; Integer&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; analysisDBDB&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;   ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; String&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; analysisDBPass&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; String&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  }&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; deriving&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; (&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Generic&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;main&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; IO&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;main &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;=&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;font-style: italic;&quot;&gt; do&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ConfigExample1&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;{&lt;/span&gt;&lt;span&gt;..&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;} &amp;lt;-&lt;/span&gt;&lt;span&gt; loadConfig &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;local.yaml&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  print &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;Connecting to User Database&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  userDB &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;lt;-&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connect &lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt;PG.&lt;/span&gt;&lt;span&gt;ConnectInfo&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;      {&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connectUser&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;     =&lt;/span&gt;&lt;span&gt; userDBUser&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;      ,&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connectHost&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;     =&lt;/span&gt;&lt;span&gt; userDBHost&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;      ,&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connectPort&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;     =&lt;/span&gt;&lt;span&gt; fromIntegral userDBPort&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;      ,&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connectPassword&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; =&lt;/span&gt;&lt;span&gt; userDBPass&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;      ,&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connectDatabase&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; =&lt;/span&gt;&lt;span&gt; userDBDB&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;      }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #464B5D;font-style: italic;&quot;&gt;  -- ... a block of initialization code&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #464B5D;font-style: italic;&quot;&gt;  -- ... maybe written by other team members&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #464B5D;font-style: italic;&quot;&gt;  --&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  analysisDB &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;lt;-&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connect &lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt;PG.&lt;/span&gt;&lt;span&gt;ConnectInfo&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;      {&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connectUser&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;     =&lt;/span&gt;&lt;span&gt; analysisDBUser&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;      ,&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connectHost&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;     =&lt;/span&gt;&lt;span&gt; analysisDBHost&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;      ,&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connectPort&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;     =&lt;/span&gt;&lt;span&gt; fromIntegral analysisDBPort&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;      ,&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connectPassword&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; =&lt;/span&gt;&lt;span&gt; analysisDBPass&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;      ,&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connectDatabase&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; =&lt;/span&gt;&lt;span&gt; analysisDBDB&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;      }&lt;/span&gt;&lt;span&gt;  &lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  runBusinessLogic analysisDB userDB logLevel &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt;Text.&lt;/span&gt;&lt;span&gt;unpack hostname&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;runBusinessLogic&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ::&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Connection&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  -&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Connection&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  -&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; Katip.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Severity&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  -&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; String&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  -&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; IO&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;runBusinessLogic userDB analysisDB logLevel myHostname &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;=&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;font-style: italic;&quot;&gt; do&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  undefined&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;What problems will we run into as we try to scale this program up?&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Flat format&lt;/strong&gt; Without organization, it&#39;s easy for config files
+and their parsers to become confusing&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Unchecked Redundancy&lt;/strong&gt; The fields of &lt;code&gt;ConfigExample1&lt;/code&gt; correspond to
+the arguments of &lt;code&gt;runBusinessLogic&lt;/code&gt;, but the correspondence is
+loose (we have a collection of &lt;code&gt;Text&lt;/code&gt; and &lt;code&gt;Int&lt;/code&gt; fields in the config
+but a &lt;code&gt;PG.Connection&lt;/code&gt; in the arguments.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ad-hoc resource acquisition&lt;/strong&gt; The code used for reading config fields
+and creating resources from them can get messy quickly&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;organizing-configuration&quot;&gt;Organizing configuration&lt;/h2&gt;
+&lt;p&gt;We can address these problems and add a lot of structure to our
+configuration. Let&#39;s start by drawing a connection between
+the configuration phase, and the running phase. We&#39;ll start by
+using a single configuration type that abstracts over the &lt;em&gt;phase&lt;/em&gt;
+at which it is used:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;haskell&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;data&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; ConfigF&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; (&lt;/span&gt;&lt;span&gt;p&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; Phase&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;) =&lt;/span&gt;&lt;span&gt; Config&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  {&lt;/span&gt;&lt;span&gt; userDB&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;     ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; AtPhase&lt;/span&gt;&lt;span&gt; p&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Connection&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; analysisDB&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; AtPhase&lt;/span&gt;&lt;span&gt; p&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Connection&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; hostname&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;   ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; Text&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  ,&lt;/span&gt;&lt;span&gt; logLevel&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;   ::&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; Katip.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Severity&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  }&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; deriving&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; (&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Generic&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;type&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; Config&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;    =&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; ConfigF&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;ConfigTime&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;type&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; Resources&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; =&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; ConfigF&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;RunTime&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Some of our configuration fields are regular Haskell datatypes, like
+&lt;code&gt;Text&lt;/code&gt; and &lt;code&gt;Katip.Severity&lt;/code&gt;. These values are specified and used in
+the same way. But the &lt;code&gt;userDB&lt;/code&gt; and &lt;code&gt;analysisDB&lt;/code&gt; fields are defined
+in terms of &lt;code&gt;Phase&lt;/code&gt; and &lt;code&gt;AtPhase&lt;/code&gt;, which we are about to define.&lt;/p&gt;
+&lt;p&gt;Accepting some complexity here allows us to share a single type definition
+for specifying two things (a) the configuration &lt;em&gt;data&lt;/em&gt; and (b) the
+configuration &lt;em&gt;result&lt;/em&gt;, in one go.&lt;/p&gt;
+&lt;p&gt;Our &lt;code&gt;main&lt;/code&gt; function will look more like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;haskell&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;main&amp;#39; &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;=&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;font-style: italic;&quot;&gt; do&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;  cfg&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; Config&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;    &amp;lt;-&lt;/span&gt;&lt;span&gt; loadConfig &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #C3E88D;&quot;&gt;local.yaml&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;  res&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; Resources&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; &amp;lt;-&lt;/span&gt;&lt;span&gt; buildConfig cfg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  runBusinessLogic&amp;#39; res&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;runBusinessLogic&amp;#39;&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; Resources&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; -&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; IO&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;runBusinessLogic&amp;#39; &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;=&lt;/span&gt;&lt;span&gt; undefined&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Whether the added complexity is worth it depends on a few things.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Configuration complexity&lt;/strong&gt; If your configuration is simple,
+then you don&#39;t benefit from deduplicating the configuration
+and runtime types&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Complexity budget&lt;/strong&gt; We&#39;ll be adding a typeclass and
+a type family. If there are other aspects of your codebase
+that use your complexity budget, or if the budget is low
+for other reasons, then it&#39;s best to treat this technique
+as a fun curiosity. Use your budget on something with a
+higher power-to-weight ratio, like &lt;a rel=&quot;external&quot; href=&quot;https://dhall-lang.org&quot;&gt;dhall&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Let&#39;s build the required machinery.&lt;/p&gt;
+&lt;p&gt;First, we use &lt;code&gt;DataKinds&lt;/code&gt; to
+define a new kind &lt;code&gt;Phase&lt;/code&gt;
+inhabited by two types &lt;code&gt;&#39;ConfigTime&lt;/code&gt; and &lt;code&gt;&#39;RunTime&lt;/code&gt;
+to specialize our application&#39;s configuration for one phase or the other.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;haskell&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;data&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; Phase&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  =&lt;/span&gt;&lt;span&gt; ConfigTime&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;  |&lt;/span&gt;&lt;span&gt; RunTime&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Next, a type family will let us associate a configuration type
+to a runtime type for some particular resource.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;haskell&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;class&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; HasPhases&lt;/span&gt;&lt;span&gt; t&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; where&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;  type&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; AtPhase&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; (&lt;/span&gt;&lt;span&gt;p&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; Phase&lt;/span&gt;&lt;span&gt;) t&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;instance&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; HasPhases&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Connection&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; where&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;  type&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; AtPhase&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;ConfigTime&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Connection&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; =&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;ConnectInfo&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;  type&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; AtPhase&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;RunTime&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt;    PG.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Connection&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; =&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Connection&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Another typeclass allows the construction of a resource
+from its configuration data. The two type parameters correspond
+to the configtime and runtime types.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;haskell&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;class&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; ToRuntime&lt;/span&gt;&lt;span&gt; cty rty&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; where&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;  toRuntime&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span&gt; cty&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; -&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; IO&lt;/span&gt;&lt;span&gt; rty&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #89DDFF;font-style: italic;&quot;&gt;-- |&lt;/span&gt;&lt;span style=&quot;color: #464B5D;font-style: italic;&quot;&gt; Catch-all instance for regular (not phase-specific) types&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;instance&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; ToRuntime&lt;/span&gt;&lt;span&gt; ty ty&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; where&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  toRuntime &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;=&lt;/span&gt;&lt;span&gt; return&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt;instance&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; ToRuntime&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;ConnectInfo&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;Connection&lt;/span&gt;&lt;span style=&quot;color: #F78C6C;&quot;&gt; where&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  toRuntime &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;=&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; PG.&lt;/span&gt;&lt;span&gt;connect&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;There is a catch-all instance for cases when the configtime
+type is the same as the runtime type. When we eventually
+process our configuration record, the catch-all instance will
+apply to any field with a regular type, like our
+&lt;code&gt;hostname&lt;/code&gt; field. (It would also match any
+&lt;code&gt;AtPhase&lt;/code&gt; fields where configtime type is equal
+to the runtime type.. but if we ever use &lt;code&gt;AtPhase&lt;/code&gt;,
+we would do that &lt;em&gt;in order to&lt;/em&gt; let the types differ
+across phases, so we won&#39;t encounter this case. Sorry for
+the aside, I hope it makes sense)&lt;/p&gt;
+&lt;h2 id=&quot;generic-lens&quot;&gt;generic-lens&lt;/h2&gt;
+&lt;p&gt;In order to have our &lt;code&gt;buildConfig&lt;/code&gt; function, we
+will use some fabulous magic from
+&lt;a rel=&quot;external&quot; href=&quot;http://hackage.haskell.org/package/generic-lens&quot;&gt;generic-lens&lt;/a&gt;.
+Specifically, &lt;a rel=&quot;external&quot; href=&quot;http://hackage.haskell.org/package/generic-lens-1.2.0.1/docs/Data-Generics-Product-Constraints.html#v:constraints&quot;&gt;&lt;code&gt;constraints&lt;/code&gt;&lt;/a&gt;
+allows us to traverse a record, applying an effectful function
+at every field with a type satisfying some particular constraint.&lt;/p&gt;
+&lt;p&gt;We choose that constraint to be our &lt;code&gt;ToRuntime&lt;/code&gt; class.&lt;/p&gt;
+&lt;p&gt;Now we can write &lt;code&gt;buildConfig&lt;/code&gt; without repeating any
+details about the internals of our configuration record.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #BABED8; background-color: #0F111A;&quot; &gt;&lt;code data-lang=&quot;haskell&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #82AAFF;&quot;&gt;buildConfig&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; ::&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; ConfigF ConfigTime&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; -&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt; IO&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt; (&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;ConfigF RunTime&lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;buildConfig &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;=&lt;/span&gt;&lt;span style=&quot;color: #FFCB6B;&quot;&gt; GenericLens.&lt;/span&gt;&lt;span&gt;constraints &lt;/span&gt;&lt;span style=&quot;color: #89DDFF;&quot;&gt;@&lt;/span&gt;&lt;span style=&quot;color: #C792EA;&quot;&gt;ToRuntime&lt;/span&gt;&lt;span&gt; toRuntime&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;summing-up&quot;&gt;Summing up&lt;/h2&gt;
+&lt;p&gt;Summing up, we have removed a few types of duplication and
+informality from the process of building runtime resources
+from configuration data.&lt;/p&gt;
+&lt;p&gt;We parameterized a single configuration record by the
+phase, either configuration time or runtime.&lt;/p&gt;
+&lt;p&gt;And we concentrated the work of instantiating a runtime
+resource record from the configuration record into a very generic
+function.&lt;/p&gt;
+&lt;p&gt;Was it worth it? In effect, we sacrificed &lt;code&gt;Haskell98&lt;/code&gt;&#39;s
+simplicity at the altar of the DRY (Don&#39;t Repeat Yourself)
+principle. Repetition is legitimately dangerous, especially
+in a codebase with multiple authors, written in a language
+where type safety encourages us to skimp on testing. The
+competing interests here (redundancy vs. complexity) depend
+on just how much redundancy you are cleaning up.&lt;/p&gt;
+&lt;p&gt;Thanks to Sarah Brofeldt (&lt;a rel=&quot;external&quot; href=&quot;https://github.com/srhb&quot;&gt;@srhb&lt;/a&gt;),
+who fleshed out the idea with me and did much of the implementation.
+Simple as it may look, we had to explore quite a few paths before
+we found this solution.&lt;/p&gt;
+&lt;p&gt;Thanks also to K.A. Buhr for his very helpful
+&lt;a rel=&quot;external&quot; href=&quot;https://stackoverflow.com/questions/51388962/how-to-derive-generic-traversals-that-involve-a-type-family/51409436#51409436&quot;&gt;answer&lt;/a&gt; on StackOverflow.
+&lt;a rel=&quot;external&quot; href=&quot;https://github.com/rossabaker&quot;&gt;Ross Baker&lt;/a&gt;
+read a draft of this post and gave great suggestions
+for improvement - Thanks!&lt;/p&gt;
+&lt;h2 id=&quot;related-work&quot;&gt;Related work&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://www.microsoft.com/en-us/research/uploads/prod/2016/11/trees-that-grow.pdf&quot;&gt;Trees that Grow&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://reasonablypolymorphic.com/blog/higher-kinded-data/&quot;&gt;Higher-Kinded Data&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      </item>
+    </channel>
+</rss>
