@@ -2,7 +2,7 @@
 title: Saltatory Consciousness and Existential Dread
 description:
 tags: Neuroscience, Conscciousness
-draft: false
+draft: true
 ---
 
 Consciousness is hard to know anything about, hard to reason about. But
