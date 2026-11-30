@@ -303,8 +303,20 @@
 /* Footnote styling */
 .footnote-definition {
     margin-bottom: 1.5em;
-    display: flex;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+}
+
+/* Keep the label in the left column and stack every paragraph to its right,
+   so multi-paragraph footnotes don't turn into side-by-side columns. */
+.footnote-definition > .footnote-definition-label {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.footnote-definition > :not(.footnote-definition-label) {
+    grid-column: 2;
 }
 
 .footnote-definition-label {

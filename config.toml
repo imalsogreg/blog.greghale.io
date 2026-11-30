@@ -76,3 +76,11 @@ or removes hard limits on human longevity
 </div>
 """
 social_icons = []
+
+# PostHog analytics (see templates/extra_head.html).
+# Leave `token` empty to disable. The project token (starts with "phc_") is
+# public by design and safe to commit.
+[extra.posthog]
+token = "phc_EAiORBPjAaBDbmIICl0BvwjKzKwuHVwjA57Sbb5t6j8"
+# US Cloud: https://us.i.posthog.com   EU Cloud: https://eu.i.posthog.com
+api_host = "https://us.i.posthog.com"

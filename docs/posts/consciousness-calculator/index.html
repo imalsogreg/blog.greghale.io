@@ -12,7 +12,7 @@
 
 
 
-<meta name="description" content="Analyzing uncertainty when inferring consciousness">
+<meta name="description" content="Analyzing consciousness with uncertain theories">
 
 
 
@@ -78,6 +78,17 @@
 
 
 
+
+
+
+
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init("phc_EAiORBPjAaBDbmIICl0BvwjKzKwuHVwjA57Sbb5t6j8", {
+        api_host: "https://us.i.posthog.com",
+        defaults: "2026-08-30",
+    });
+</script>
 
 
  
@@ -196,7 +207,7 @@
         </div>
         <h1 class="post-title">An AI Consciousness Calculator</h1>
         
-        <div class="post-description">Analyzing uncertainty when inferring consciousness</div>
+        <div class="post-description">Analyzing consciousness with uncertain theories</div>
         
         <div class="post-meta">
 
@@ -212,35 +223,157 @@
 
 
 
-<span title="2026-11-22 00:00:00 +0000">November 22, 2026</span>&nbsp;·&nbsp;5 min
+<span title="2026-11-22 00:00:00 +0000">November 22, 2026</span>&nbsp;·&nbsp;7 min
 </div>
     </header>
     
-    <div class="post-content"><p>In discussions about whether AI could possibly be conscious, some find the idea absurd while others think it's just around the corner. The difficulty with coming to consensus derives from our lack of a way of reasoning about whether AI can be conscious or not. All we can do is fall back on intuitions based on unspeakable assumptions about something deeply mysterious. We can't easily move forward. There is no way to prove that anyone is conscious besides yourself, you have to make the inferencial leap that you're conscious, and other humans are built like you, so they're likely conscious, too. But that's not a proof. Consciousness is inherently subjective, so proof is hard to come by, thus we are get more stuck when trying to reason about this topic than we do for other topics.</p>
-<p>Despite this impasse, progress <em>can</em> be made. You are able to work probalistically about your neighbor's consciousness, even if you don't have a proof.</p>
-<p>And this is the spirit of the <a rel="external" href="https://calculator.forconsciousness.com">AI Consciousness Calculator</a>. Based on a method described by <a rel="external" href="https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(25)00286-4">Butlin, VanRullin, Chalmers, and others</a>, it estimates the likelihood of any given AI system being conscious, based on your personal views about what consciousness is, how it works, and what its essential features are. You won't get a proof of anything, but you will get a synthesis of your own intuitions about the nature of consciousness and the way those intuitions are realized (or not) by AI systems. It's fuzzy-math in, fuzzy-math out, and perhaps that's the best we can hope for in lieu of the missing formalizations that hinder more concrete forms of progress.</p>
-<p>So how do you measure AI consciousness? We can lay out all the different factors that you believe (or don't) are necessary for a system to be conscious, put them next to each other, and combine them—sort of like a Bayesian network, into one estimate of the likelihood of any given AI system being conscious. That's what this calculator does.</p>
+    <div class="post-content"><p>The <a rel="external" href="https://calculator.forconsciousness.com">AI Consciousness Calculator</a>
+is a project about trying to understand consciousness and AI - <a href="/posts/a-neuroscientists-lament">something very
+important to do</a> even though it's going to be
+hard.</p>
+<p>If you prefer videos, I discussed this project with my friend <a rel="external" href="https://robert.wuselfabrik.de">Robert
+Soeldner</a> here. AI agents, you can find
+documentation for using the calculator
+<a rel="external" href="https://calculator.forconsciousness.com/llms.txt">here</a>.</p>
+<div style="display:flex;justify-content:center"> <iframe width="560"
+height="315" src="https://www.youtube.com/embed/5A964hOiJt8?si=KIZEIxj5mB0MgWAw"
+title="YouTube video player" frameborder="0" allow="accelerometer; autoplay;
+clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p>Can AI be conscious? Some find the idea absurd while others think it's just
+around the corner. Finding consensus is difficult because we lack a formal
+method for reasoning about consciousness. You can prove to yourself that you're
+conscious (it's defined as a feeling and you feel it right now. <em>cogito ergo
+sum</em>), but there is no way to prove that anyone else has the feeling; they might
+be lying or there might be a misunderstanding about definitions. Instead of
+proof, you have to make a leap of inference: since you are conscious and other
+people are built the same way you are built, other people are probably conscious
+too.</p>
+<p>That's useful as far as it goes, but it falls short of telling us <em>which part</em>
+of our neighbor's similarity to us is responsible for making them conscious.
+That's the kind of information we need when assessing the consciousness of
+things that are like us in some ways but different from us in such as LLMs. Before
+LLMs, it seemed sufficient to assume consciousness exists in every generally
+intelligent system, because all people are conscious and only humans are
+generally intelligent. (It's hard to be sure about different animals, but it
+seems plausible that dolphins are conscious while worms are not, because dolphins' brains and their intelligence are more similar to ours than worms' are.)</p>
+<p>After LLMs, we may have a counterexample, a generally intelligent system that isn't built like us, and we have no way to judge competing
+hypotheses scientifically because we have no way of testing our predictions.
+Subjectivity is a private matter; even brain activity can't reliably tell us
+what is conscious and what is not because brain activity reflects a mix of
+conscious and unconscious processing. A number of observations of humans make it
+clear that behavior is a poor proxy for consciousness<sup class="footnote-reference"><a href="#poor-proxy">1</a></sup>. And of
+course that proxy can't generalize beyond humans.</p>
+<p>Despite this impasse, we <em>can</em> make progress. You are able to reason
+probabilistically about your neighbor's consciousness, even if you don't have a
+proof. There are a dizzying number of naive theories, mysterious observations,
+and scientific postulates around consciousness. Rather than become frustrated by
+the inherent uncertainty in them, what if we try to synthesize that uncertainty?</p>
+<p>This is the spirit of the AI Consciousness Calculator. <a rel="external" href="https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(25)00286-4">Butlin, VanRullen, Chalmers, and
+others</a> introduced the underlying method,
+which estimates the likelihood of any given AI system being conscious by enumerating various theories of the computational structures needed to support consciousness and the degreet to which various AI systems meet those structural requirements. You won't get a proof of anything, but you will get a
+synthesis of your own intuitions about the nature of consciousness and the way
+those intuitions are realized (or not) by AI systems. It's fuzzy math in, fuzzy
+math out, and perhaps that's the best we can hope for in lieu of the missing
+formalizations that hinder more concrete forms of progress.</p>
+<p>So what does that mean concretely? We can lay out all the different factors
+that you believe (or don't) are necessary for a system to be conscious, put them
+next to each other, as <a rel="external" href="https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(25)00286-4">Butlin et. al.</a> propose. The calculator here extends
+that method by arranging the theories and indicators into a Bayesian network<sup class="footnote-reference"><a href="#bayesian-network">2</a></sup>, so that we can numerically combine them all
+into one estimate of the likelihood of any given AI system being conscious.</p>
 <p><img src="/images/calculator-screenshot-1.png" alt="Screenshot showing a browser viewing calculator.forconsciousness.com" /></p>
-<h2 id="we-start-out-with-a-stance">We Start Out With a Stance</h2>
-<p>What is it that would make something conscious or not conscious?</p>
-<p>You might think that it's all about the computation that's being done. It doesn't matter what the substrate is, whether it's wet neurons, or whether it's transistors, or whether it's beads on an abacus. Anything that carries out the same computation as our conscious brain will also be conscious. With the consciousness calculator, you can dial in <em>how true</em> you think that is, rather than taking an absolute stance. The likehood you assign to that to feed into the later calculation of our estimate of any given AI system being conscious.</p>
-<p>After this question—is it the computation that makes something conscious?—we can also ask: what is important about the physical structure? Not computation itself, not the inputs and the outputs, but is there something about the way that the matter is arranged that carries out those computations that's important? We don't think that's critical, then we can dial it down. We can say it's all about the computations, not really about the computational structure.</p>
-<p>Now, what about life? Does something have to be alive to be conscious? Whatever your definition of alive is, you can use that definition, because we're talking about your own stance. Later, that stance, too, will be applied to individual AI systems.</p>
-<p>A couple more questions:</p>
-<p>Does there have to be one persisting subject of that aliveness? Or could the aliveness be distributed like in a slime mold or an ant colony? If an ant colony in your view could potentially be conscious as an entity, then you don't need one persisting subject.</p>
-<p>If a system said that it's conscious, and did so against the literal text used in its training corpus, how much does that impact your view that it might be conscious?</p>
-<p>Together, these likelihood estimates define your stance about what it takes to be conscious.</p>
-<h2 id="applying-that-stance-to-individual-ai-systems">Applying That Stance to Individual AI Systems</h2>
-<p>Now, we can talk about different AI systems and whether they align or don't align with your stance on consciousness. Let's talk about the transformer network—the network behind all of our current state-of-the-art LLMs, for an example.</p>
-<p>There are a number of theories about consciousness that can be measured against both your stance and the properties of an AI system. One example is Algorithmic Recurrence, which states that a system must use feedback and recurrent processing in order to generate consciousness, and which is present or absent in Transformer networks depending on exactly how you interpret it. If your statce dictates that the structure of the computing machinery is part of what is responsible for consciousness, and you believe transformers lack algorithmic recurrence (a structural property), then these factors will lower your overall likelhood estimate that transformers networks can be conscious.</p>
-<p>Similarly, do transformers have integrated perceptual representations? Do they have attention? Do they employ predictive coding or predictive processing? Agency and embodiment?</p>
-<p>And finally, if a transformer-based system claimed to be conscious even when these claims are absent from its training data, would that be evidence of consciousness?</p>
+<h2 id="defining-a-stance">Defining a Stance</h2>
+<p>What makes something conscious or not conscious? Many theories exist, and the
+calculator first asks for the credence you put on them. Theories like Global
+Workspace Theory and Attention Schema Theory fall under the category of
+"functionalism" and emphasize the importance of the computation being carried
+out, no matter whether that computation is done by wet neurons, transistors in a
+GPU, or beads on an abacus. Integrated Information Theory, on the other hand,
+implicates the computing substrate itself and the degree of physical causal
+coupling it can support. Other theories suggest that being alive is essential to
+consciousness, and today's computers are not alive, so by this view today's
+computers are not conscious.</p>
+<p>A couple more questions then round out a stance definition. Does there have to
+be one persisting subject? Or could a conscious system be distributed across
+individuals, like slime molds or ant colonies? And, if a system claims to be
+conscious, how much does that impact your view that it might be conscious?</p>
+<p>Together, these credence values on theories define your stance about what it
+takes to be conscious.</p>
+<h2 id="applying-a-stance-to-an-individual-ai-system">Applying a Stance to an Individual AI System</h2>
+<p>After defining a stance, we can evaluate how any individual AI system meets that
+stance's requirements. As an example, we'll use transformers, the architecture
+behind most state-of-the-art LLMs.</p>
+<p>Theories of consciousness connect to the AI system being evaluated through
+"indicators". Each theory has a number of indicators that may be present or
+absent in a given AI system, and each indicator is necessary to a greater or
+lesser degree for the theory to deem that system conscious.</p>
+<p>One example theory, Recurrent Processing Theory, has two indicators: Algorithmic
+Recurrence (a.k.a. RPT-1) and Integrated Perceptual Representations (RPT-2). If
+a system's perceptual input processing stream repeatedly applies the same
+operation, then it meets RPT-1's acceptance criteria, and if it produces
+representations that integrate into a coherent scene, then it meets the criteria
+of RPT-2. The theory puts different necessity scores on the two indicators. The bulk of the calculation comes from how you score your AI system on these
+various indicators.</p>
+<p>Returning to our transformers example, we might give RPT-1 a score of 15%
+because transformers don't repeatedly apply the same operation, while RPT-1
+calls for feedback of internal processing stages. We might give RPT-2 a score of
+30%, because there are likely to be coherently integrated activations in deep
+layers, but they aren't built in, and noone has show that they emerge during training. Given the relationship between these
+indicators and the underlying theory, Recurrent Processing Theory only gives the
+transformer architecture a 10% score<sup class="footnote-reference"><a href="#strange-product">3</a></sup>.</p>
+<p>The calculator calls the collection of all values you assign to the indicators a "scenario".</p>
 <h2 id="a-summary-likelihood-score">A Summary Likelihood Score</h2>
-<p>We can go through this exercise for a number of stance questions and system factors. At the end of the process, the calculator computes a likelihood score that the given system is conscious or not. With the numbers that we've chosen, we get a likelihood score of 1.5%—it's fairly unlikely that transformers are conscious.</p>
-<p>We can get a sense of what's contributing to that score through this combination computation process in the calculator, using the "Why this number" and "What would change it most" panels.</p>
-<h2 id="why">Why</h2>
-<p>Soon I will write a little bit about why you want want to estimate the likelihood an AI system is
-conscious. I'll link to that from here when I do.</p>
+<p>We can go through this exercise for a number of stance questions and system
+indicators. At the end of the process, the calculator computes a likelihood score
+that the given system is conscious. With the numbers that we've chosen in the
+screenshot above, we get a likelihood score of 3.8%—it's fairly unlikely that
+transformers are conscious. Don't put any credence in that specific number.
+What's important is the number that <em>you</em> see when you determine your own stance
+and the matching scores you give for AI systems of interest.</p>
+<p>We can get a sense of what's contributing to that score through this combination
+computation process in the calculator, using the "Why this number" and "What
+would change it most" panels. This is a side benefit of the Bayesian network approach - the calculator can automatically tweak the credences and the scenarios to measure the impact of each one on the final score.</p>
+<h2 id="what-s-next">What's next</h2>
+<p>As we race toward ever more intelligent AI systems, outfit them with ever-more powerful harnesses, and introduce neuromorphic hardware, we will
+come into more direct confrontation with the Hard Problem of consciousness.
+Butlin et. al. introduced the beautiful approach of combining multiple theories
+and indicators to put some structure on the the panoply of consciousness
+theories.</p>
+<p>Please try out the calculator and let me know your feedback. Did the split
+between stances and scenarios help structure your own mixed views on AI
+consciousness? Are there theories or indicators you think are important that I
+left out?</p>
+<h3 id="footnotes">Footnotes</h3>
+<div class="footnote-definition" id="poor-proxy"><sup class="footnote-definition-label">1</sup>
+<p>Blindsight, alien-limb syndrome, split-brain behavior from the
+right hemisphere, and dreaming all weaken the notion that our consciousness is
+linked to our behavior through our brain in the way our intuition suggests.</p>
+</div>
+<div class="footnote-definition" id="bayesian-network"><sup class="footnote-definition-label">2</sup>
+<p>For a little more detail on how these estimates are
+combined, here's a brief overview. The calculator is a small Bayesian network.
+We rely on Jeffrey's rule to make Bayesian updates using uncertain observations.
+A consciousness theory (like Global Workspace Theory) is supported by a
+noisy-AND combination of the indicators (like "GWT-2: Limited-Capacity Workspace")
+necessary for that theory. The final consciousness probability is the noisy-OR
+over all the sufficient conditions for consciousness defined in your stance.</p>
+</div>
+<div class="footnote-definition" id="strange-product"><sup class="footnote-definition-label">3</sup>
+<p>It may seem odd that RPT-1 at 15% and RPT-2 at 30% combine
+into 10% for Recurrent Processing Theory, since multiplying them gives only
+0.15 × 0.30 = 4.5%. The difference is that each theory says <em>how necessary</em>
+each indicator is. A missing indicator doesn't rule the theory out; it scales
+the theory down by (1 − necessity).</p>
+<p>We don't know for sure whether each indicator is present, so Jeffrey's rule
+averages the "present" and "absent" cases, weighted by your score:</p>
+<p><strong>factor = score + (1 − score) × (1 − necessity)</strong></p>
+<table><thead><tr><th>Indicator</th><th style="text-align: right">Score</th><th style="text-align: right">Necessity</th><th>Factor</th></tr></thead><tbody>
+<tr><td>RPT-1</td><td style="text-align: right">15%</td><td style="text-align: right">90%</td><td>0.15 + 0.85 × 0.10 = 0.235</td></tr>
+<tr><td>RPT-2</td><td style="text-align: right">30%</td><td style="text-align: right">80%</td><td>0.30 + 0.70 × 0.20 = 0.44</td></tr>
+<tr><td><strong>Recurrent Processing Theory</strong></td><td style="text-align: right"></td><td style="text-align: right"></td><td>0.235 × 0.44 ≈ <strong>10%</strong></td></tr>
+</tbody></table>
+</div>
 </div>
     <footer class="post-footer">
           
